@@ -39,86 +39,61 @@
 }
 *{box-sizing:border-box}
 body{
-  background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;
-  padding-block:32px 56px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;
+  padding-block:12px 28px;
+  padding-left:max(12px,env(safe-area-inset-left,0px));
+  padding-right:max(12px,env(safe-area-inset-right,0px));
 }
-.wrap{max-width:880px;margin:0 auto}
-.school{
-  display:inline-block;font-family:var(--f-display);font-weight:700;font-size:13px;
-  color:var(--accent);background:var(--accent-soft);padding:3px 12px;border-radius:999px;letter-spacing:.06em;
-}
-h1{font-family:var(--f-display);font-size:clamp(28px,6vw,38px);line-height:1.25;margin:12px 0 6px;text-wrap:balance}
-.lead{color:var(--muted);margin:0 0 20px}
-.search{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.search input{
-  flex:1 1 220px;min-width:0;font:inherit;color:var(--ink);background:var(--surface);
-  border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;
-}
+.wrap{max-width:1040px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:8px}
+.school{font-family:var(--f-display);font-weight:700;font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:1px 10px;border-radius:999px;letter-spacing:.04em}
+h1{font-family:var(--f-display);font-size:20px;line-height:1.3;margin:0}
+.search{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.search input{flex:1 1 180px;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:5px 10px}
 .search input:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-section{margin-top:34px}
-section h2{
-  font-family:var(--f-display);font-size:19px;margin:0 0 12px;padding-bottom:8px;
-  border-bottom:2px solid var(--line);display:flex;align-items:baseline;gap:10px;
-}
-section h2 small{font-family:var(--f-body);font-weight:400;font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px}
-.card{
-  display:flex;flex-direction:row;gap:14px;align-items:flex-start;min-width:0;text-decoration:none;color:inherit;
-  background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;
-  transition:border-color .15s,transform .15s;
-}
-.item{display:flex;gap:10px;align-items:flex-start;min-width:0}
-.item .card{flex:1}
-.chk{
-  appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;margin:14px 0 0;cursor:pointer;
-  border:2px solid var(--blue);background:var(--blue-soft);border-radius:7px;
-}
+.count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sbtn,.restore,.qb{font:inherit;font-size:11.5px;line-height:1.4;color:var(--ink);background:var(--surface);cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.sbtn:hover,.restore:hover,.qb:hover{border-color:var(--accent)}
+.qb[aria-expanded="true"],.sbtn[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.selfp{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:11.5px;color:var(--muted)}
+.hint{font-size:11.5px;color:var(--muted);margin:0 0 2px}
+section{margin-top:10px}
+section h2{font-family:var(--f-display);font-size:13.5px;margin:0 0 5px;padding-bottom:2px;border-bottom:1.5px solid var(--line);display:flex;align-items:baseline;gap:8px}
+section h2 small{font-family:var(--f-body);font-weight:400;font-size:11px;color:var(--muted)}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:5px}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:5px 8px;transition:border-color .15s}
+.item:hover{border-color:var(--accent)}
+.card{flex:1;min-width:0;display:flex;gap:8px;align-items:center;text-decoration:none;color:inherit}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.chk{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;cursor:pointer;border:2px solid var(--blue);background:var(--blue-soft);border-radius:5px}
 .chk:hover{border-color:var(--accent)}
 .chk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .chk:checked{background:var(--accent);border-color:var(--accent)}
-.restore{
-  font:inherit;font-size:11.5px;line-height:1.4;color:var(--ink);background:var(--surface);cursor:pointer;
-  border:1px solid var(--line);border-radius:999px;padding:2px 10px;
-}
-.restore:hover{border-color:var(--accent)}
-.hint{font-size:12.5px;color:var(--muted);margin:0 0 4px}
-.body{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
-.qr{flex:none;width:92px;height:92px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px}
+.ic{flex:none;width:28px;height:28px;border-radius:6px;display:block;background:#fff}
+.ph{flex:none;width:28px;height:28px;border-radius:6px;background:var(--chip)}
+.body{display:flex;flex-direction:column;min-width:0;flex:1}
+.card .t{font-family:var(--f-display);font-weight:700;font-size:13.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .d{font-size:11.5px;color:var(--muted);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qp{flex:1 0 100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 2px;font-size:10.5px;color:var(--muted);overflow-wrap:anywhere;text-align:center}
+.qr{display:block;width:140px;height:140px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px}
 .qr svg{display:block;width:100%;height:100%}
-.card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.top{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
-.top>div:first-child{min-width:0}
-.selfqr{flex:none;text-align:center;font-size:11px;color:var(--muted);line-height:1.3}
-.selfqr .qr{display:block;width:92px;height:92px;margin-bottom:3px}
-.th{display:flex;align-items:center;gap:9px;min-width:0}
-.ic{flex:none;width:30px;height:30px;border-radius:7px;display:block;background:#fff}
-.card .t{font-family:var(--f-display);font-weight:700;font-size:16.5px;line-height:1.4}
-.card .d{font-size:13.5px;color:var(--muted);line-height:1.55}
-.card .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
-.tag{font-size:11.5px;background:var(--chip);color:var(--muted);padding:1px 9px;border-radius:999px}
-.url{font-family:var(--f-mono);font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin-left:auto}
-.empty{margin-top:28px;color:var(--muted)}
-footer{margin-top:44px;font-size:12.5px;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.empty{margin-top:20px;color:var(--muted)}
+footer{margin-top:24px;font-size:11.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.item{transition:none}}
 </style>
 </head><body>
 
 <div class="wrap">
-  <div class="top"><div><span class="school">学習空間 稲里教室</span>
-  <h1>教材サイト一覧</h1>
-  <p class="lead">GitHub Pages に公開している教材アプリと配布ページです。タップすると新しいタブで開きます。</p></div><div class="selfqr"><span class="qr" id="selfqr" aria-label="この一覧のQRコード"></span>この一覧のQR</div></div>
+  <div class="top"><span class="school">学習空間 稲里教室</span><h1>教材サイト一覧</h1></div>
   <div class="search">
     <input id="q" type="search" placeholder="サイト名で絞りこむ（例：歴史、英語、文化）" aria-label="サイトを絞りこむ">
     <span class="count" id="count"></span>
-    <button class="restore" id="restore" type="button">全部表示</button>
+    <button class="restore" id="restore" type="button">全部表示</button><button class="sbtn" id="selfqb" type="button" aria-expanded="false">この一覧のQR</button>
   </div>
+  <div class="selfp" id="selfp" hidden></div>
   <div id="list"></div>
   <p class="empty" id="empty" hidden>該当するサイトがありません。</p>
-  <footer>2026年12月13日時点。新しく公開したサイトは、追加を依頼すると一覧に入ります。</footer>
+  <footer>2026年12月15日時点。新しく公開したサイトは、追加を依頼すると一覧に入ります。</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -153,6 +128,7 @@ var DATA=[
   {t:"いろはに古単",d:"『古文単語330 Key＆Point』四訂版準拠。範囲・出題数・解答モードを選べる六択ドリル。",u:"irohani-kotan/",tags:["スマホアプリ"]}
  ]},
  {g:"英語",items:[
+  {t:"いなさとEnglish 中学1年",d:"中学1年の英語を、画面で読んで確かめながら進める学習ページ。",u:"herewego1-haru/",tags:["文法"]},
   {t:"イナサト英語オンライン",d:"画面で読んで、答えボタンで確かめる中1の文法ページ。2年・3年の目次もあります。",u:"herewego1/",tags:["文法"]},
   {t:"スマイルプリント【イナサト英語オンライン】1年",d:"Unit ごとに文法ワークシートを選んで作る印刷用ツール（B5）。",u:"herewego1-bunpou-print/",tags:["印刷","文法"]},
   {t:"スマイルプリント【イナサト英語オンライン】2年",d:"2年のUnit 1〜8と Daily Life に対応した文法プリント作成ツール。",u:"herewego2-bunpou-print/",tags:["印刷","文法"]},
@@ -194,9 +170,8 @@ var list=document.getElementById("list"),q=document.getElementById("q"),cnt=docu
 function qr(url){
   try{var c=qrcode(0,"M");c.addData(url);c.make();return c.createSvgTag({cellSize:4,margin:0,scalable:true});}catch(e){return "";}
 }
-document.getElementById("selfqr").innerHTML=qr("https://myouga3bon.github.io/site-list/");
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var hid=["slash-reading-gakkuma/","chiba-drill/","meishi-quiz/","slash-reading-kuro/","iuhw-sugaku/","yokohama-yaku-sugaku/","nagano-kakomon/","kuchikomi-maker/","gyosha-kakomon/sugaku/","shunei-kakomon-honpen/","shunei-kakomon-kaisetsu/","shunei-kakomon-honpen/taisaku.html","chiba-kakomon/","rekishi-masupuri1/","rekishi-masupuri-smart/","uonzu/","suujibunruigame/","radian-drill/radian-drill.html","kanji-yomi-sheet/kanji-yomi-sheet.html","herewego2-bunpou-print/","herewego1-bunpou-print/","sanninsho-tansu/","mosi-listening2/second/","kuchikomi-guide/","mendan-sheet/index.html.html","rekishimasupuri04/","inasato-goi-tore/","kanji-teisei/kanji-teisei.html","kobun-drill/","slash-reading/","target1900-quiz/","josai-yaku-sugaku/","josai-yaku-sugaku/eigo.html","gyosha-kakomon/rika/","gyosha-kakomon/shakai/","bunka-kakomon-honpen/taisaku.html","irohani-kotan/","leap-quiz/"],showAll=false;
+var hid=["herewego1-haru/","slash-reading-gakkuma/","chiba-drill/","meishi-quiz/","slash-reading-kuro/","iuhw-sugaku/","yokohama-yaku-sugaku/","nagano-kakomon/","kuchikomi-maker/","gyosha-kakomon/sugaku/","shunei-kakomon-honpen/","shunei-kakomon-kaisetsu/","shunei-kakomon-honpen/taisaku.html","chiba-kakomon/","rekishi-masupuri1/","rekishi-masupuri-smart/","uonzu/","suujibunruigame/","radian-drill/radian-drill.html","kanji-yomi-sheet/kanji-yomi-sheet.html","herewego2-bunpou-print/","herewego1-bunpou-print/","sanninsho-tansu/","mosi-listening2/second/","kuchikomi-guide/","mendan-sheet/index.html.html","rekishimasupuri04/","inasato-goi-tore/","kanji-teisei/kanji-teisei.html","kobun-drill/","slash-reading/","target1900-quiz/","josai-yaku-sugaku/","josai-yaku-sugaku/eigo.html","gyosha-kakomon/rika/","gyosha-kakomon/shakai/","bunka-kakomon-honpen/taisaku.html","irohani-kotan/","leap-quiz/"],showAll=false;
 var rb=document.getElementById("restore");
 rb.addEventListener("click",function(){showAll=!showAll;render();});
 function render(){
@@ -207,15 +182,27 @@ function render(){
     n+=its.length;
     html+='<section><h2>'+esc(s.g)+'<small>'+its.length+'件</small></h2><div class="grid">';
     its.forEach(function(i){
-      html+='<div class="item"><a class="card" href="'+B+i.u+'" target="_blank" rel="noopener"><span class="body"><span class="th">'+(ICONS[i.u]?'<img class="ic" alt="" src="'+ICONS[i.u]+'">':'')+'<span class="t">'+esc(i.t)+'</span></span><span class="d">'+esc(i.d)+'</span><span class="meta">'+
-        i.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("")+
-        '<span class="url">'+esc(i.u.replace(/\/$/,""))+'</span></span></span><span class="qr" aria-label="QRコード">'+qr(B+i.u)+'</span></a></div>';
+      html+='<div class="item">'+''+'<a class="card" href="'+B+i.u+'" target="_blank" rel="noopener" title="'+esc(i.d)+'">'+(ICONS[i.u]?'<img class="ic" alt="" src="'+ICONS[i.u]+'">':'<span class="ph"></span>')+'<span class="body"><span class="t">'+esc(i.t)+'</span><span class="d">'+esc(i.d)+'</span></span></a><button type="button" class="qb" data-u="'+esc(i.u)+'" aria-expanded="false">QR</button></div>';
     });
     html+='</div></section>';
   });
   list.innerHTML=html;cnt.textContent=n+"件";emp.hidden=n>0;
   rb.hidden=hid.length===0;rb.textContent=showAll?"元に戻す":"全部表示";
 }
+list.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest(".qb");if(!b)return;
+  var it=b.parentNode,p=it.querySelector(".qp");
+  if(p){it.removeChild(p);b.setAttribute("aria-expanded","false");return;}
+  var u=B+b.getAttribute("data-u");
+  p=document.createElement("div");p.className="qp";
+  p.innerHTML='<span class="qr" aria-label="QRコード">'+qr(u)+'</span>'+esc(u.replace("https://",""));
+  it.appendChild(p);b.setAttribute("aria-expanded","true");
+});
+var sb=document.getElementById("selfqb"),sp=document.getElementById("selfp");
+sb.addEventListener("click",function(){
+  var o=sp.hidden;sp.hidden=!o;sb.setAttribute("aria-expanded",o?"true":"false");
+  if(o&&!sp.innerHTML)sp.innerHTML='<span class="qr" aria-label="この一覧のQRコード">'+qr("https://myouga3bon.github.io/site-list/")+'</span>myouga3bon.github.io/site-list/';
+});
 q.addEventListener("input",render);render();
 </script>
 </body></html>
