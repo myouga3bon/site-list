@@ -12,14 +12,16 @@
   const SKIP = /^(hikkoshi|@|nosake-|inalog\.dev$|goi_kprog_v1$|meishiKenteiProg$)/;
   // 設定など、混ぜずにどちらか一方を使うもの
   const WHOLE = /(CustomRange|KenteiCount|goi_kcount_v1|radian-drill-v1)$/, WHOLE_IN = ['cfg', 'plan'];
-  const LABELS = [['josaiMath', '城西薬 数学'], ['josaiEng', '城西薬 英語'], ['leap', 'LEAP'], ['target1900', 'ターゲット1900'], ['meishi', 'わかる英単語５級テスト'], ['kobunDrill', '古文単語ドリル'], ['irohaniKotan', 'いろはに古単'], ['goi_', '言葉のちからアップ'], ['rekishiKuran', '歴史マスプリテスト'], ['rekishiMaster6', '歴史マスプリテスト'], ['chiriMasupuri', '地理マスプリテスト'], ['kouminMasupuri', '公民マスプリテスト'], ['kanjiTeisei', '漢字訂正テスト'], ['slashstock', 'フリックリーディング'], ['iuhwMath', '国際医療福祉大 数学'], ['yokohamaMath', '横浜薬科大 数学'], ['nk', '長野県 カコモン'], ['chibaDrill', '千葉 点数アップドリル'], ['mps-', 'ストリーム'], ['nagare', 'ストリーム'], ['chiri-nagare', 'ストリーム'], ['koumin-blank', 'ストリーム'], ['rika-nagare', 'ストリーム'], ['radian', '弧度法ドリル'], ['sh', '俊英 過去問'], ['bg_', '文化学園 過去問'], ['tk_', '文化学園 過去問'], ['inalog', '学習ログのコード']];
+  // 記録の名前の頭 → 画面に出す名前、その記録を使うアプリのフォルダ名
+  const LABELS = [['josaiMath', '城西薬 数学', 'josai-yaku-sugaku'], ['josaiEng', '城西薬 英語', 'josai-yaku-sugaku'], ['leap', 'LEAP', 'leap-quiz'], ['target1900', 'ターゲット1900', 'target1900-quiz'], ['meishi', 'わかる英単語５級テスト', 'meishi-quiz'], ['kobunDrill', '古文単語ドリル', 'kobun-drill'], ['irohaniKotan', 'いろはに古単', 'irohani-kotan'], ['goi_', '言葉のちからアップ', 'inasato-goi-tore'], ['rekishiKuran', '歴史マスプリテスト', 'rekishi-kuran-test'], ['rekishiMaster6', '歴史マスプリテスト', 'rekishi-kuran-test'], ['chiriMasupuri', '地理マスプリテスト', 'chiri-masupuri'], ['kouminMasupuri', '公民マスプリテスト', 'koumin-masupuri'], ['kanjiTeisei', '漢字訂正テスト', 'kanji-teisei'], ['slashstock_gakkuma', 'フリックリーディング', 'slash-reading-gakkuma'], ['slashstock_claude', 'フリックリーディング', 'slash-reading-kuro'], ['slashstock', 'フリックリーディング', 'slash-reading'], ['iuhwMath', '国際医療福祉大 数学', 'iuhw-sugaku'], ['yokohamaMath', '横浜薬科大 数学', 'yokohama-yaku-sugaku'], ['nk', '長野県 カコモン', 'nagano-kakomon'], ['chibaDrill', '千葉 点数アップドリル', 'chiba-drill2'], ['mps-', 'ストリーム', 'masupuri-stream chiri-nagare rekishi-nagare koumin-nagare rika-nagare'], ['nagare-rate', 'ストリーム', 'masupuri-stream chiri-nagare rekishi-nagare koumin-nagare rika-nagare'], ['nagare', 'ストリーム', 'masupuri-stream rekishi-nagare'], ['chiri-nagare', 'ストリーム', 'masupuri-stream chiri-nagare'], ['koumin-blank', 'ストリーム', 'masupuri-stream koumin-nagare'], ['rika-nagare', 'ストリーム', 'masupuri-stream rika-nagare'], ['radian', '弧度法ドリル', 'radian-drill'], ['sh', '俊英 過去問', 'shunei-kakomon-honpen shunei-kakomon-kaisetsu'], ['bg_', '文化学園 過去問', 'bunka-kakomon-honpen bunka-kakomon-kaisetsu'], ['tk_', '文化学園 過去問', 'bunka-kakomon-honpen bunka-kakomon-kaisetsu']];
   const L = { get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v); return localStorage.getItem(k) === v } catch (e) { return false } }, del: k => { try { localStorage.removeItem(k) } catch (e) {} }, keys: () => { try { return Object.keys(localStorage) } catch (e) { return [] } } };
   const S = { get: k => { try { return sessionStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { sessionStorage.setItem(k, v) } catch (e) {} } };
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
   const alone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches, q = new URLSearchParams(here.search);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const empty = v => v == null || /^\s*(|\{\}|\[\]|null|""|0|false)\s*$/.test(v);
-  const names = ks => [...new Set(ks.map(k => (LABELS.find(l => k.startsWith(l[0])) || [0, 'そのほかの記録'])[1]))];
+  const label = k => LABELS.find(l => k.startsWith(l[0])), names = ks => [...new Set(ks.map(k => label(k)[1]))];
+  const own = (ks, app) => ks.filter(k => (label(k) || [0, 0, ''])[2].split(' ').includes(app));      // いま開いているアプリの記録だけ（ほかのアプリの名前は画面に出さない）
 
   /* ---------- 2つの記録を合わせる（どちらの記録も消さない） ---------- */
   function merge(key, a, b, first) {      // a＝届いた記録、b＝この端末の記録
@@ -73,7 +75,7 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
       $('back').onclick = () => { L.del('hikkoshi_done'); fab() };
     };
     const ask = () => {
-      const ks = mine().filter(k => !empty(L.get(k))), $ = show(box('アプリの引っ越し', `${ks.length ? `<p>この記録も、いっしょに引っ越します。</p>${list(names(ks))}` : ''}<label for="c">生徒コード</label><input id="c" inputmode="numeric" maxlength="5" autocomplete="off" required><p class="e" id="e" role="alert" hidden></p><button id="g">引っ越す</button><button type="button" class="s" id="x">あとで</button>`, 'form'));
+      const ks = own(mine().filter(k => !empty(L.get(k))), app), $ = show(box('アプリの引っ越し', `${ks.length ? `<p>この記録も、いっしょに引っ越します。</p>${list(names(ks))}` : ''}<label for="c">生徒コード</label><input id="c" inputmode="numeric" maxlength="5" autocomplete="off" required><p class="e" id="e" role="alert" hidden></p><button id="g">引っ越す</button><button type="button" class="s" id="x">あとで</button>`, 'form'));
       $('c').focus(); $('x').onclick = fab;
       root.querySelector('form').onsubmit = async ev => {
         ev.preventDefault(); const er = m => { $('e').textContent = m; $('e').hidden = false; $('g').disabled = false; $('g').textContent = '引っ越す' };
@@ -100,6 +102,8 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
     }, true);
   }
 
+  const fresh = () => { try { const a = JSON.parse(L.get('hikkoshi_new') || '[]'); return Array.isArray(a) ? a : [] } catch (e) { return [] } };      // とどいたことを、まだ知らせていない記録
+
   /* ---------- 新しい住所：受け取り専用ページ（/_mi） ---------- */
   async function receive(next) {
     const leave = () => { S.set('hikkoshi_chk', '1'); here.replace(next) };
@@ -113,7 +117,7 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
         for (const [k, parts] of all) { if (SKIP.test(k)) continue; const v = merge(k, parts.join(''), L.get(k), first); if (!L.set(k, v)) throw { full: 1 }; if (!empty(v)) got.push(k) }
         done.push(up); if (!L.set('hikkoshi_in', JSON.stringify(done))) throw { full: 1 };
       }
-      S.set('hikkoshi_got', JSON.stringify(names(got))); leave();
+      L.set('hikkoshi_new', JSON.stringify([...new Set([...fresh(), ...got])])); leave();
     } catch (e) {
       const $ = show(box('記録を受け取れませんでした', `<p>${e && e.full ? '端末の空きが足りません。<br>先生に見せてください。' : '電波のよい所で、<br>もう一度ためしてください。'}</p><button id="r">もう一度</button><button class="s" id="x">あとで</button>`), true);
       $('r').onclick = () => here.reload(); $('x').onclick = leave;
@@ -130,8 +134,9 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
         const done = imported(); if ((j.ups || []).some(u => !done.includes(u))) return here.replace('/_mi?next=' + encodeURIComponent(back)); S.set('hikkoshi_chk', '1');
       } catch (e) { return }
     }
-    let got = null; try { got = JSON.parse(S.get('hikkoshi_got') || 'null') } catch (e) {} S.set('hikkoshi_got', '');
-    if (got || (want && !alone)) home(got || []);
+    const all = fresh(), got = own(all, here.pathname.split('/')[1]);      // そのアプリを初めて開いたときに、1回だけ知らせる
+    if (got.length) L.set('hikkoshi_new', JSON.stringify(all.filter(k => !got.includes(k))));
+    if (got.length || (want && !alone)) home(names(got));
   }
   function who(back) {
     const $ = show(box('記録を受け取る', `<p>引っ越しのときに入れた<br>生徒コードを入れてください。</p><label for="c">生徒コード</label><input id="c" name="code" inputmode="numeric" pattern="[0-9０-９]{5}" maxlength="5" autocomplete="off" required><input type="hidden" name="next" value="${esc(back)}"><button>受け取る</button><button type="button" class="s" id="x">受け取らない</button>`, 'form', 'method="post" action="/_in"'));
