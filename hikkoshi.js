@@ -1,0 +1,151 @@
+/* アプリの引っ越し（前の住所 → 稲里アプリ）。全アプリ共通で、このファイル1つだけ。
+   前の住所：引っ越しボタンを出し、この端末に残っている記録（localStorage）を丸ごと、生徒コードごとに預ける。届いた数を照合してから完了にする。
+   新しい住所：アプリを開く前の専用ページ（/_mi）で受け取り、書けたことを1つずつ確かめる。
+   ON が false の間は、ページのいちばん上（題名やロゴなど、ボタンではない所）を5回続けてタップした端末か、?hikkoshi=1 で開いたときだけ出る（お試し）。 */
+(() => {
+  if (window.__hikkoshi) return; window.__hikkoshi = 1;
+  const ON = false;
+  const NEW = window.__HIKKOSHI_API || 'https://inasato-apps.pages.dev', C = '#c94f7f', here = location;
+  // 前の住所 → 新しいフォルダ名（'' は住所のとおり）
+  const HOSTS = { 'myouga3bon.github.io': '', 'meishi-quiz.pages.dev': 'meishi-quiz', 'inasato-target1900.pages.dev': 'target1900-quiz', 'inasato-leap.pages.dev': 'leap-quiz', 'kobun-drill.pages.dev': 'kobun-drill', 'irohani-kotan.pages.dev': 'irohani-kotan', 'inasato-goi-tore.pages.dev': 'inasato-goi-tore' };
+  // 送らないもの：引っ越し自身の印／教室タブレットの切り替え／端末の番号／検定の「とちゅう」の印（移すと中断あつかいで級が下がる）／私用のもの
+  const SKIP = /^(hikkoshi|@|nosake-|inalog\.dev$|goi_kprog_v1$|meishiKenteiProg$)/;
+  // 設定など、混ぜずにどちらか一方を使うもの
+  const WHOLE = /(CustomRange|KenteiCount|goi_kcount_v1|radian-drill-v1)$/, WHOLE_IN = ['cfg', 'plan'];
+  const LABELS = [['josaiMath', '城西薬 数学'], ['josaiEng', '城西薬 英語'], ['leap', 'LEAP'], ['target1900', 'ターゲット1900'], ['meishi', 'わかる英単語５級テスト'], ['kobunDrill', '古文単語ドリル'], ['irohaniKotan', 'いろはに古単'], ['goi_', '言葉のちからアップ'], ['rekishiKuran', '歴史マスプリテスト'], ['rekishiMaster6', '歴史マスプリテスト'], ['chiriMasupuri', '地理マスプリテスト'], ['kouminMasupuri', '公民マスプリテスト'], ['kanjiTeisei', '漢字訂正テスト'], ['slashstock', 'フリックリーディング'], ['iuhwMath', '国際医療福祉大 数学'], ['yokohamaMath', '横浜薬科大 数学'], ['nk', '長野県 カコモン'], ['chibaDrill', '千葉 点数アップドリル'], ['mps-', 'ストリーム'], ['nagare', 'ストリーム'], ['chiri-nagare', 'ストリーム'], ['koumin-blank', 'ストリーム'], ['rika-nagare', 'ストリーム'], ['radian', '弧度法ドリル'], ['sh', '俊英 過去問'], ['bg_', '文化学園 過去問'], ['tk_', '文化学園 過去問'], ['inalog', '学習ログのコード']];
+  const L = { get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v); return localStorage.getItem(k) === v } catch (e) { return false } }, del: k => { try { localStorage.removeItem(k) } catch (e) {} }, keys: () => { try { return Object.keys(localStorage) } catch (e) { return [] } } };
+  const S = { get: k => { try { return sessionStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { sessionStorage.setItem(k, v) } catch (e) {} } };
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  const alone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches, q = new URLSearchParams(here.search);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const empty = v => v == null || /^\s*(|\{\}|\[\]|null|""|0|false)\s*$/.test(v);
+  const names = ks => [...new Set(ks.map(k => (LABELS.find(l => k.startsWith(l[0])) || [0, 'そのほかの記録'])[1]))];
+
+  /* ---------- 2つの記録を合わせる（どちらの記録も消さない） ---------- */
+  function merge(key, a, b, first) {      // a＝届いた記録、b＝この端末の記録
+    if (b == null || a === b) return a; if (empty(b)) return a; if (empty(a)) return b;
+    if (WHOLE.test(key)) return first ? a : b;
+    let x, y; try { x = JSON.parse(a); y = JSON.parse(b) } catch (e) { return first ? a : b }
+    return JSON.stringify(mix(x, y, first, ''));
+  }
+  function mix(x, y, first, name) {
+    if (y === undefined || y === null) return x; if (x === undefined || x === null) return y;
+    if (typeof x !== typeof y || Array.isArray(x) !== Array.isArray(y)) return first ? x : y;
+    if (typeof x === 'number') return Math.max(x, y);
+    if (typeof x === 'boolean') return x || y;
+    if (typeof x === 'string') return first ? x : y;
+    if (Array.isArray(x)) {
+      const num = z => z.every(n => typeof n === 'number');
+      if (name === 'c' && num(x) && num(y)) return Array.from({ length: Math.max(x.length, y.length) }, (_, i) => Math.max(x[i] || 0, y[i] || 0));      // 章ごとの回数
+      const have = new Map(); for (const v of x) { const j = JSON.stringify(v); have.set(j, (have.get(j) || 0) + 1) }
+      const out = [...x]; for (const v of y) { const j = JSON.stringify(v), n = have.get(j) || 0; if (n) have.set(j, n - 1); else out.push(v) }
+      const id = v => v && typeof v === 'object' ? [v.id, v.t, v.ts, v.time].find(n => typeof n === 'number') : undefined;
+      return out.length && out.every(v => id(v) !== undefined) ? out.sort((p, r) => id(p) - id(r)) : out;
+    }
+    const o = {}; for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) o[k] = WHOLE_IN.includes(k) && k in x && k in y ? (first ? x[k] : y[k]) : mix(x[k], y[k], first, k); return o;
+  }
+
+  /* ---------- 画面 ---------- */
+  let root = null, ins = null; const imported = () => { const v = L.get('hikkoshi_in'); if (!v) return []; try { const a = JSON.parse(v); return Array.isArray(a) ? a : ['old'] } catch (e) { return [] } };
+  addEventListener('beforeinstallprompt', e => { if (!(q.get('hikkoshi') === '1' && here.origin === NEW)) return; e.preventDefault(); ins = e; const b = root && root.getElementById('add'); if (b) b.hidden = false });
+  const show = (html, cover) => {
+    if (!root) { const h = document.createElement('div'); h.id = 'hikkoshi'; document.body.append(h); root = h.attachShadow({ mode: 'open' }) }
+    root.innerHTML = `<style>*{box-sizing:border-box;margin:0}[hidden]{display:none!important}.bg{position:fixed;inset:0;z-index:2147483000;background:${cover ? '#fff4f8' : '#4a1a2b99'};display:grid;place-items:center;padding:16px;overflow:auto}
+.box{background:#fff;color:#3a2a2f;border-radius:20px;padding:22px 18px;width:min(400px,100%);display:grid;gap:14px;text-align:center;font:500 16px/1.7 "Hiragino Maru Gothic ProN","BIZ UDPGothic","Noto Sans JP",sans-serif}
+h2{font-size:21px;line-height:1.4}b{color:${C}}input{font:700 30px/1.2 sans-serif;letter-spacing:.25em;text-align:center;width:100%;padding:12px;border:2px solid #b9ddf3;border-radius:14px;background:#eaf5fd;color:inherit}
+button,.a{font-family:inherit;font-weight:700;font-size:17px;line-height:1.4;border:0;border-radius:14px;padding:14px;width:100%;background:${C};color:#fff;cursor:pointer;text-decoration:none;display:block}button.s,.a.s{background:none;color:${C};font-size:15px;padding:8px}button:disabled{opacity:.6}
+:focus-visible{outline:3px solid #f28c28;outline-offset:2px}.e{color:#a3231a;font-weight:700}.fab{position:fixed;z-index:2147482000;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));width:auto;border-radius:99px;padding:13px 20px;box-shadow:0 4px 14px #4a1a2b55}
+ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{background:#fff4f8;border-radius:12px;padding:8px 12px;font-size:15px}ul{max-height:30vh;overflow:auto}ul li::before{content:"✓ ";color:${C};font-weight:700}svg{width:24px;height:24px;vertical-align:-5px}</style>${html}`;
+    return id => root.getElementById(id);
+  };
+  const box = (t, inner, tag = 'div', at = '') => `<div class="bg"><${tag} class="box" role="dialog" aria-modal="true" aria-labelledby="t" ${at}><h2 id="t">${t}</h2>${inner}</${tag}></div>`;
+  const list = a => a.length ? `<ul>${a.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : '';
+  const hide = () => { if (root) root.innerHTML = '' };
+
+  /* ---------- 前の住所 ---------- */
+  function oldSite(folder) {
+    const app = folder || here.pathname.split('/')[1]; if (/^(|nosake-calendar|kuchikomi-guide|kuchikomi-maker|mendan-sheet|shiritsu-nyushi|inasato-log)$/.test(app)) return;
+    const go = NEW + (folder ? '/' + folder + here.pathname : here.pathname).replace(/\/index\.html$/, '/') + '?hikkoshi=1', mine = () => L.keys().filter(k => !SKIP.test(k) && L.get(k) != null);
+    const fab = () => { const $ = show('<button class="fab" id="f">📦 アプリの引っ越し</button>'); $('f').onclick = ask };
+    const moved = () => {
+      const url = ios && alone ? go.replace('https://', 'x-safari-https://') : go;
+      const $ = show(box('引っ越しました', `<p>これからは、新しいアプリを<br>使ってください。</p><a class="a" id="o" href="${esc(url)}">新しいアプリをひらく</a>${url !== go ? `<a class="a s" href="${esc(go)}">ひらかないときはこちら</a>` : ''}${alone ? '<p>前のアイコンは、長押しして<b>消してね</b>。</p>' : ''}<button class="s" id="back">前のアプリにもどる</button>`), true);
+      $('back').onclick = () => { L.del('hikkoshi_done'); fab() };
+    };
+    const ask = () => {
+      const ks = mine().filter(k => !empty(L.get(k))), $ = show(box('アプリの引っ越し', `${ks.length ? `<p>この記録も、いっしょに引っ越します。</p>${list(names(ks))}` : ''}<label for="c">生徒コード</label><input id="c" inputmode="numeric" maxlength="5" autocomplete="off" required><p class="e" id="e" role="alert" hidden></p><button id="g">引っ越す</button><button type="button" class="s" id="x">あとで</button>`, 'form'));
+      $('c').focus(); $('x').onclick = fab;
+      root.querySelector('form').onsubmit = async ev => {
+        ev.preventDefault(); const er = m => { $('e').textContent = m; $('e').hidden = false; $('g').disabled = false; $('g').textContent = '引っ越す' };
+        const code = $('c').value.normalize('NFKC').replace(/\s/g, ''); if (!/^\d{5}$/.test(code)) return er('5けたの数字を入れてね');
+        $('g').disabled = true; $('g').textContent = '引っ越し中…';
+        const post = async o => { const r = await fetch(NEW + '/_mv', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ code, up, ...o }) }), j = await r.json(); if (!j.ok) throw { say: j.e || 'もう一度ためしてね' }; return j };
+        const up = [...crypto.getRandomValues(new Uint8Array(11))].map(b => b.toString(16).padStart(2, '0')).join('');
+        try {
+          let n = 0, len = 0, items = [], size = 0; const ok = v => v.toWellFormed ? v.toWellFormed() : v;
+          for (const k of mine()) { const v = ok(L.get(k)); for (let i = 0, p = 0; i === 0 || i < v.length; p++) { let e = Math.min(i + 200000, v.length); if (e < v.length && /[\ud800-\udbff]/.test(v[e - 1])) e--; const s = v.slice(i, e); items.push([k, p, s]); n++; len += [...s].length; size += s.length + k.length; i = e || 1; if (size > 200000) { await post({ items }); items = []; size = 0 } } }
+          await post({ items }); await post({ done: 1, n, len });      // 数と長さが全部合ったときだけ、完了になる
+          L.set('hikkoshi_done', '1'); moved();
+        } catch (e) { er(e && e.say || '通信できませんでした。もう一度ためしてね') }
+      };
+    };
+    const start = () => L.get('hikkoshi_done') ? moved() : fab();
+    if (q.get('hikkoshi') === '1') S.set('hikkoshi_try', '1');
+    if (ON || S.get('hikkoshi_try') || L.get('hikkoshi_try')) return start();
+    let n = 0, t = 0, x = 0, y = 0;
+    document.addEventListener('click', e => {
+      if (e.pageY > 260 || e.target.closest?.('a,button,input,select,textarea,label,summary,[onclick],[role=button]')) { n = 0; return }
+      const w = Date.now(); n = w - t < 900 && Math.hypot(e.clientX - x, e.clientY - y) < 40 ? n + 1 : 1; t = w; x = e.clientX; y = e.clientY;
+      if (n >= 5) { n = 0; L.set('hikkoshi_try', '1'); start() }
+    }, true);
+  }
+
+  /* ---------- 新しい住所：受け取り専用ページ（/_mi） ---------- */
+  async function receive(next) {
+    const leave = () => { S.set('hikkoshi_chk', '1'); here.replace(next) };
+    try {
+      const r = await fetch('/_mv', { cache: 'no-store' }); if (!r.ok) return here.replace(next);
+      const ups = (await r.json()).ups || [], done = imported(), todo = ups.filter(u => !done.includes(u)); if (!todo.length) return leave();
+      const got = [], first = !done.length;
+      for (const up of todo) {
+        const all = new Map(); let after = 0;
+        do { const p = await fetch(`/_mv?up=${up}&after=${after}`, { cache: 'no-store' }); if (!p.ok) throw 0; const j = await p.json(); for (const [k, i, v] of j.rows) { if (!all.has(k)) all.set(k, []); all.get(k)[i] = v } after = j.next } while (after);
+        for (const [k, parts] of all) { if (SKIP.test(k)) continue; const v = merge(k, parts.join(''), L.get(k), first); if (!L.set(k, v)) throw { full: 1 }; if (!empty(v)) got.push(k) }
+        done.push(up); if (!L.set('hikkoshi_in', JSON.stringify(done))) throw { full: 1 };
+      }
+      S.set('hikkoshi_got', JSON.stringify(names(got))); leave();
+    } catch (e) {
+      const $ = show(box('記録を受け取れませんでした', `<p>${e && e.full ? '端末の空きが足りません。<br>先生に見せてください。' : '電波のよい所で、<br>もう一度ためしてください。'}</p><button id="r">もう一度</button><button class="s" id="x">あとで</button>`), true);
+      $('r').onclick = () => here.reload(); $('x').onclick = leave;
+    }
+  }
+  /* ---------- 新しい住所：アプリの画面 ---------- */
+  async function newSite() {
+    const back = here.pathname + here.search + here.hash, want = q.get('hikkoshi') === '1';
+    if (!S.get('hikkoshi_chk')) {
+      try {
+        const r = await fetch('/_mv', { cache: 'no-store' });
+        if (r.status === 401) { if ((want || alone) && !L.get('hikkoshi_ask')) who(back); return }      // 先生の暗証で入っていて、だれの記録か分からない
+        const j = r.ok ? await r.json() : null; if (!j) return; if (j.klass) return;
+        const done = imported(); if ((j.ups || []).some(u => !done.includes(u))) return here.replace('/_mi?next=' + encodeURIComponent(back)); S.set('hikkoshi_chk', '1');
+      } catch (e) { return }
+    }
+    let got = null; try { got = JSON.parse(S.get('hikkoshi_got') || 'null') } catch (e) {} S.set('hikkoshi_got', '');
+    if (got || (want && !alone)) home(got || []);
+  }
+  function who(back) {
+    const $ = show(box('記録を受け取る', `<p>引っ越しのときに入れた<br>生徒コードを入れてください。</p><label for="c">生徒コード</label><input id="c" name="code" inputmode="numeric" pattern="[0-9０-９]{5}" maxlength="5" autocomplete="off" required><input type="hidden" name="next" value="${esc(back)}"><button>受け取る</button><button type="button" class="s" id="x">受け取らない</button>`, 'form', 'method="post" action="/_in"'));
+    $('x').onclick = () => { L.set('hikkoshi_ask', '1'); hide() };
+  }
+  function home(got) {
+    const share = '<svg viewBox="0 0 24 24" fill="none" stroke="#1f78d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="共有"><path d="M12 15V3M8 6.5 12 2.5l4 4M7 10H5v11h14V10h-2"/></svg>', want = q.get('hikkoshi') === '1' && !alone;
+    const step = !want ? '' : ios ? `<ol><li>1. 画面の ${share} を押す</li><li>2. 下にスクロールして<b>「ホーム画面に追加」</b></li><li>3. 右上の<b>「追加」</b></li></ol>` : android ? '<ol><li>1. 右上の <b>︙</b> を押す</li><li>2. <b>「ホーム画面に追加」</b></li></ol>' : '';
+    const $ = show(box('引っ越し完了！', `${got.length ? `<p>記録がとどきました。</p>${list(got)}` : ''}<button id="add" ${ins && want ? '' : 'hidden'}>ホーム画面に追加</button>${step ? `<div id="st">${step}</div>` : ''}<button class="s" id="x">とじる</button>`));
+    const done = () => { hide(); if (want) { const u = new URL(here.href); u.searchParams.delete('hikkoshi'); history.replaceState(null, '', u.pathname + u.search + u.hash) } };
+    $('add').onclick = async () => { if (!ins) return; ins.prompt(); await ins.userChoice; ins = null; done() }; $('x').onclick = done;
+  }
+
+  if (window.__HIKKOSHI_TEST) { window.__merge = merge }
+  const run = () => { const m = document.querySelector('meta[name=hikkoshi-next]'); if (m) return receive(m.content); if (here.origin === NEW) return newSite(); const h = here.host; if (h in HOSTS || window.__HIKKOSHI_OLD) oldSite(HOSTS[h] || '') };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', run) : run();
+})();
