@@ -1,0 +1,21 @@
+{
+ "name": "G横浜薬科大学 数学 過去問",
+ "short_name": "G横浜薬 数学",
+ "start_url": "https://myouga3bon.github.io/yokohama-yaku-sugaku/index.html",
+ "display": "standalone",
+ "background_color": "#fffafc",
+ "theme_color": "#d4608d",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/yokohama-yaku-sugaku/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/yokohama-yaku-sugaku/icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ],
+ "scope": "https://myouga3bon.github.io/yokohama-yaku-sugaku/"
+}

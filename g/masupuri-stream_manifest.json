@@ -1,0 +1,21 @@
+{
+ "name": "Gマスプリストリーム",
+ "short_name": "Gマスプリストリーム",
+ "start_url": "https://myouga3bon.github.io/masupuri-stream/",
+ "display": "standalone",
+ "background_color": "#fff0dd",
+ "theme_color": "#fff0dd",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/masupuri-stream/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/masupuri-stream/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "scope": "https://myouga3bon.github.io/masupuri-stream/"
+}

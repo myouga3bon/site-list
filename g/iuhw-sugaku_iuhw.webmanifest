@@ -1,0 +1,21 @@
+{
+ "name": "G国際医療福祉大 数学",
+ "short_name": "G国医大数学",
+ "start_url": "https://myouga3bon.github.io/iuhw-sugaku/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#2e8b96",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/iuhw-sugaku/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/iuhw-sugaku/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "scope": "https://myouga3bon.github.io/iuhw-sugaku/"
+}

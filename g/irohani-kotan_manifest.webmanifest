@@ -1,0 +1,37 @@
+{
+ "name": "Gいろはに古単",
+ "short_name": "Gいろはに古単",
+ "description": "いいずな書店『古文単語330 Key＆Point』四訂版 準拠の六択単語ドリル",
+ "start_url": "https://myouga3bon.github.io/irohani-kotan/",
+ "scope": "https://myouga3bon.github.io/irohani-kotan/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#FFF1F5",
+ "theme_color": "#FF4F81",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/irohani-kotan/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://myouga3bon.github.io/irohani-kotan/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "https://myouga3bon.github.io/irohani-kotan/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://myouga3bon.github.io/irohani-kotan/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

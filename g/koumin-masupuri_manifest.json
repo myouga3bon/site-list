@@ -1,0 +1,28 @@
+{
+ "name": "G公マス テスト",
+ "short_name": "G公マス テスト",
+ "start_url": "https://myouga3bon.github.io/koumin-masupuri/koumin-masupuri.html",
+ "scope": "https://myouga3bon.github.io/koumin-masupuri/",
+ "display": "standalone",
+ "background_color": "#fdfcff",
+ "theme_color": "#5e35a8",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/koumin-masupuri/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/koumin-masupuri/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/koumin-masupuri/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

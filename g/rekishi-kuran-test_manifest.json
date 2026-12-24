@@ -1,0 +1,28 @@
+{
+ "name": "G歴マス テスト",
+ "short_name": "G歴マス テスト",
+ "start_url": "https://myouga3bon.github.io/rekishi-kuran-test/rekishi-kuran.html",
+ "scope": "https://myouga3bon.github.io/rekishi-kuran-test/",
+ "display": "standalone",
+ "background_color": "#fffcfd",
+ "theme_color": "#ad1457",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/rekishi-kuran-test/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/rekishi-kuran-test/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/rekishi-kuran-test/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

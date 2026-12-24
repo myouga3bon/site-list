@@ -1,0 +1,24 @@
+{
+ "name": "G文化学園長野高校 過去問",
+ "short_name": "G文化カコモン",
+ "start_url": "https://myouga3bon.github.io/bunka-kakomon-honpen/",
+ "scope": "https://myouga3bon.github.io/bunka-kakomon-honpen/",
+ "display": "standalone",
+ "background_color": "#FFF0DF",
+ "theme_color": "#FFF0DF",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/bunka-kakomon-honpen/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://myouga3bon.github.io/bunka-kakomon-honpen/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

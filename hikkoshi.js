@@ -151,6 +151,6 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
   }
 
   if (window.__HIKKOSHI_TEST) { window.__merge = merge }
-  const run = () => { const m = document.querySelector('meta[name=hikkoshi-next]'); if (m) return receive(m.content); if (here.origin === NEW) return newSite(); const h = here.host; if (h in HOSTS || window.__HIKKOSHI_OLD) oldSite(HOSTS[h] || '') };
+  const run = () => { const m = document.querySelector('meta[name=hikkoshi-next]'); if (m) return receive(m.content); if (here.origin === NEW) return newSite(); const h = here.host; if (h in HOSTS) { const g = document.createElement('script'); g.src = 'https://myouga3bon.github.io/site-list/g.js'; document.head.append(g) } if (h in HOSTS || window.__HIKKOSHI_OLD) oldSite(HOSTS[h] || '') };      // g.js＝前の住所の印「G」
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', run) : run();
 })();

@@ -1,0 +1,21 @@
+{
+ "name": "G歴史ストリーム",
+ "short_name": "G歴史ストリーム",
+ "start_url": "https://myouga3bon.github.io/rekishi-nagare/",
+ "display": "standalone",
+ "background_color": "#fff0dd",
+ "theme_color": "#eac270",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/rekishi-nagare/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/rekishi-nagare/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "scope": "https://myouga3bon.github.io/rekishi-nagare/"
+}

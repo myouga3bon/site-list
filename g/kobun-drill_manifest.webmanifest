@@ -1,0 +1,37 @@
+{
+ "name": "G古文単語ドリル",
+ "short_name": "G古文315",
+ "description": "桐原書店『重要古文単語315』準拠の六択単語ドリル",
+ "start_url": "https://myouga3bon.github.io/kobun-drill/",
+ "scope": "https://myouga3bon.github.io/kobun-drill/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#FFF1F5",
+ "theme_color": "#FF4F81",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/kobun-drill/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://myouga3bon.github.io/kobun-drill/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "https://myouga3bon.github.io/kobun-drill/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://myouga3bon.github.io/kobun-drill/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

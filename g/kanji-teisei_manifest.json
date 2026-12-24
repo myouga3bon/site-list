@@ -1,0 +1,28 @@
+{
+ "name": "G漢字訂正テスト",
+ "short_name": "G漢字訂正",
+ "start_url": "https://myouga3bon.github.io/kanji-teisei/kanji-teisei.html",
+ "scope": "https://myouga3bon.github.io/kanji-teisei/",
+ "display": "standalone",
+ "background_color": "#fdfcff",
+ "theme_color": "#5e35a8",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/kanji-teisei/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/kanji-teisei/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/kanji-teisei/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

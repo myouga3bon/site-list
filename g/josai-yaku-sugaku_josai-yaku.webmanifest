@@ -1,0 +1,25 @@
+{
+ "name": "G城西 薬アプリ",
+ "short_name": "G城西薬アプリ",
+ "description": "城西大学薬学部 一般選抜 過去問と解説（数学・英語・化学）／学習空間 稲里教室",
+ "start_url": "https://myouga3bon.github.io/josai-yaku-sugaku/index.html",
+ "scope": "https://myouga3bon.github.io/josai-yaku-sugaku/",
+ "display": "standalone",
+ "background_color": "#fffafc",
+ "theme_color": "#dc7aa0",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/josai-yaku-sugaku/icon-yaku-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://myouga3bon.github.io/josai-yaku-sugaku/icon-yaku-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

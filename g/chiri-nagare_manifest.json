@@ -1,0 +1,21 @@
+{
+ "name": "G地理ストリーム",
+ "short_name": "G地理ストリーム",
+ "start_url": "https://myouga3bon.github.io/chiri-nagare/",
+ "display": "standalone",
+ "background_color": "#fff0dd",
+ "theme_color": "#8dcaa1",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/chiri-nagare/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/chiri-nagare/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "scope": "https://myouga3bon.github.io/chiri-nagare/"
+}

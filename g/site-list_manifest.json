@@ -1,0 +1,37 @@
+{
+ "name": "G教材アプリ一覧",
+ "short_name": "G稲里アプリ",
+ "description": "学習空間 稲里教室の教材アプリ一覧",
+ "start_url": "https://myouga3bon.github.io/site-list/",
+ "scope": "https://myouga3bon.github.io/site-list/",
+ "display": "standalone",
+ "background_color": "#f4f5f2",
+ "theme_color": "#d9902a",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/site-list/icon-circle-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://myouga3bon.github.io/site-list/icon-circle-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://myouga3bon.github.io/site-list/icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "https://myouga3bon.github.io/site-list/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

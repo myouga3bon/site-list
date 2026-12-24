@@ -1,0 +1,38 @@
+{
+ "name": "GTARGET 1900 単語テスト",
+ "short_name": "GTARGET1900",
+ "description": "旺文社『英単語ターゲット1900』[6訂版]準拠の六択単語テスト",
+ "start_url": "https://myouga3bon.github.io/target1900-quiz/",
+ "scope": "https://myouga3bon.github.io/target1900-quiz/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#F6F3F4",
+ "theme_color": "#C23570",
+ "lang": "ja",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/target1900-quiz/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://myouga3bon.github.io/target1900-quiz/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "https://myouga3bon.github.io/target1900-quiz/icon-192-maskable.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "https://myouga3bon.github.io/target1900-quiz/icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

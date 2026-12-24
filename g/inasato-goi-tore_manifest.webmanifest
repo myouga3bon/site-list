@@ -1,0 +1,22 @@
+{
+ "name": "G言葉のちからアップ",
+ "short_name": "G言葉のちからアップ",
+ "start_url": "https://myouga3bon.github.io/inasato-goi-tore/",
+ "display": "standalone",
+ "theme_color": "#38bdf8",
+ "background_color": "#e0f2fe",
+ "icons": [
+  {
+   "src": "https://myouga3bon.github.io/inasato-goi-tore/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "https://myouga3bon.github.io/inasato-goi-tore/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ],
+ "scope": "https://myouga3bon.github.io/inasato-goi-tore/"
+}
