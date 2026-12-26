@@ -1,13 +1,17 @@
 /* アプリの引っ越し（前の住所 → 稲里アプリ）。全アプリ共通で、このファイル1つだけ。
    前の住所：引っ越しボタンを出し、この端末に残っている記録（localStorage）を丸ごと、生徒コードごとに預ける。届いた数を照合してから完了にする。
    新しい住所：アプリを開く前の専用ページ（/_mi）で受け取り、書けたことを1つずつ確かめる。
-   ON が false の間は、ページのいちばん上（題名やロゴなど、ボタンではない所）を5回続けてタップした端末か、?hikkoshi=1 で開いたときだけ出る（お試し）。 */
+   ON が false の間は、ページのいちばん上（題名やロゴなど、ボタンではない所）を5回続けてタップした端末か、?hikkoshi=1 で開いたときだけ出る（お試し）。
+   一覧（/site-list/）：初めて開いたときに1回だけ、前の住所を順に回って記録が残っているかを見る。残っていれば注意を出し、押すと、残っている所を順に回って全部うつす（courier と ichiran）。
+   別の住所の記録は埋めこみでは読めないので、画面ごと移ってもどる。MITE が false の間は、一覧を ?utsusu=1 で開いた端末だけ（?utsusu=0 でやめる）。 */
 (() => {
   if (window.__hikkoshi) return; window.__hikkoshi = 1;
-  const ON = false;
+  const ON = false, MITE = false;
   const NEW = window.__HIKKOSHI_API || 'https://inasato-apps.pages.dev', C = '#c94f7f', here = location;
   // 前の住所 → 新しいフォルダ名（'' は住所のとおり）
   const HOSTS = { 'myouga3bon.github.io': '', 'meishi-quiz.pages.dev': 'meishi-quiz', 'inasato-target1900.pages.dev': 'target1900-quiz', 'inasato-leap.pages.dev': 'leap-quiz', 'kobun-drill.pages.dev': 'kobun-drill', 'irohani-kotan.pages.dev': 'irohani-kotan', 'inasato-goi-tore.pages.dev': 'inasato-goi-tore' };
+  // 前の住所で、記録を見る・送るページ（HOSTS と同じ順）
+  const AT = Object.keys(HOSTS).map((h, i) => `https://${h}/${i ? '' : 'site-list/okuru.html'}`), LIST = '/site-list/';
   // 送らないもの：引っ越し自身の印／教室タブレットの切り替え／端末の番号／検定の「とちゅう」の印（移すと中断あつかいで級が下がる）／私用のもの
   const SKIP = /^(hikkoshi|@|nosake-|inalog\.dev$|goi_kprog_v1$|meishiKenteiProg$)/;
   // 設定など、混ぜずにどちらか一方を使うもの
@@ -65,9 +69,36 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
   const hide = () => { if (root) root.innerHTML = '' };
 
   /* ---------- 前の住所 ---------- */
+  const mine = () => L.keys().filter(k => !SKIP.test(k) && L.get(k) != null);
+  async function sendAll(who) {      // who＝{ code } か { tok }
+    const up = [...crypto.getRandomValues(new Uint8Array(11))].map(b => b.toString(16).padStart(2, '0')).join('');
+    const post = async o => { const r = await fetch(NEW + '/_mv', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ ...who, up, ...o }) }), j = await r.json(); if (!j.ok) throw { say: j.e || 'もう一度ためしてね' }; return j };
+    let n = 0, len = 0, items = [], size = 0; const ok = v => v.toWellFormed ? v.toWellFormed() : v;
+    for (const k of mine()) { const v = ok(L.get(k)); for (let i = 0, p = 0; i === 0 || i < v.length; p++) { let e = Math.min(i + 200000, v.length); if (e < v.length && /[\ud800-\udbff]/.test(v[e - 1])) e--; const s = v.slice(i, e); items.push([k, p, s]); n++; len += [...s].length; size += s.length + k.length; i = e || 1; if (size > 200000) { await post({ items }); items = []; size = 0 } } }
+    await post({ items }); await post({ done: 1, n, len });      // 数と長さが全部合ったときだけ、完了になる
+  }
+  // 一覧から順に回ってくる所。#okuru=見るだけなら mi、送るなら通行証 &h=まだ回っていない住所の番号 &r=記録があった住所の番号
+  async function courier(m) {
+    const me = AT.findIndex(u => new URL(u).origin === here.origin), left = [...(m.get('h') || '')].filter(i => AT[i] && +i !== me), tok = m.get('okuru'), look = tok === 'mi';
+    history.replaceState(null, '', here.pathname + here.search);
+    const next = r => {
+      if (left.length) return here.replace(AT[left[0]] + '#' + new URLSearchParams({ okuru: tok, h: left.join(''), r }));
+      here.replace(look ? `${NEW}${LIST}#aru=${r}` : `${NEW}/_mi?next=${encodeURIComponent(LIST + '#utsusi=ok')}`);
+    };
+    const r = (m.get('r') || '').replace(/\D/g, ''), has = mine().some(k => label(k) && !empty(L.get(k)));
+    show(box(look ? '前の記録を確かめています' : '移行しています', '<p>そのまま待ってね</p>'), true);
+    if (look) return next(r + (has ? me : ''));
+    const send = async () => {
+      show(box('移行しています', '<p>そのまま待ってね</p>'), true);
+      try { await sendAll({ tok }); next('') } catch (e) { ask('移行できませんでした', e && e.say || '通信できませんでした', 'もう一度') }
+    };
+    const ask = (t, p, b) => { const $ = show(box(t, `${p ? `<p class="e" role="alert">${esc(p)}</p>` : ''}<button id="r">${b}</button><button class="s" id="x">もどる</button>`), true); $('r').onclick = send; $('x').onclick = () => here.replace(NEW + LIST) };
+    let from = ''; try { from = new URL(document.referrer).origin } catch (e) {}
+    from === NEW || AT.some(u => new URL(u).origin === from) ? send() : ask('この端末の記録を移行しますか？', '', '移行する');      // よそのページから開かれたときは、だまって送らない
+  }
   function oldSite(folder) {
     const app = folder || here.pathname.split('/')[1]; if (/^(|nosake-calendar|kuchikomi-guide|kuchikomi-maker|mendan-sheet|shiritsu-nyushi|inasato-log)$/.test(app)) return;
-    const go = NEW + (folder ? '/' + folder + here.pathname : here.pathname).replace(/\/index\.html$/, '/') + '?hikkoshi=1', mine = () => L.keys().filter(k => !SKIP.test(k) && L.get(k) != null);
+    const go = NEW + (folder ? '/' + folder + here.pathname : here.pathname).replace(/\/index\.html$/, '/') + '?hikkoshi=1';
     const fab = () => { const $ = show('<button class="fab" id="f">📦 アプリの引っ越し</button>'); $('f').onclick = ask };
     const moved = () => {
       const url = ios && alone ? go.replace('https://', 'x-safari-https://') : go;
@@ -81,12 +112,8 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
         ev.preventDefault(); const er = m => { $('e').textContent = m; $('e').hidden = false; $('g').disabled = false; $('g').textContent = '引っ越す' };
         const code = $('c').value.normalize('NFKC').replace(/\s/g, ''); if (!/^\d{5}$/.test(code)) return er('5けたの数字を入れてね');
         $('g').disabled = true; $('g').textContent = '引っ越し中…';
-        const post = async o => { const r = await fetch(NEW + '/_mv', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ code, up, ...o }) }), j = await r.json(); if (!j.ok) throw { say: j.e || 'もう一度ためしてね' }; return j };
-        const up = [...crypto.getRandomValues(new Uint8Array(11))].map(b => b.toString(16).padStart(2, '0')).join('');
         try {
-          let n = 0, len = 0, items = [], size = 0; const ok = v => v.toWellFormed ? v.toWellFormed() : v;
-          for (const k of mine()) { const v = ok(L.get(k)); for (let i = 0, p = 0; i === 0 || i < v.length; p++) { let e = Math.min(i + 200000, v.length); if (e < v.length && /[\ud800-\udbff]/.test(v[e - 1])) e--; const s = v.slice(i, e); items.push([k, p, s]); n++; len += [...s].length; size += s.length + k.length; i = e || 1; if (size > 200000) { await post({ items }); items = []; size = 0 } } }
-          await post({ items }); await post({ done: 1, n, len });      // 数と長さが全部合ったときだけ、完了になる
+          await sendAll({ code });
           L.set('hikkoshi_done', '1'); moved();
         } catch (e) { er(e && e.say || '通信できませんでした。もう一度ためしてね') }
       };
@@ -125,22 +152,52 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
   }
   /* ---------- 新しい住所：アプリの画面 ---------- */
   async function newSite() {
-    const back = here.pathname + here.search + here.hash, want = q.get('hikkoshi') === '1';
+    const back = here.pathname + here.search + here.hash, want = q.get('hikkoshi') === '1', top = here.pathname === LIST || here.pathname === LIST + 'index.html';
+    if (top && q.has('utsusu')) { ['mite', 'aru', 'mita'].forEach(k => L.del('hikkoshi_' + k)); if (q.get('utsusu') === '1') L.set('hikkoshi_mite', '1'); q.delete('utsusu'); history.replaceState(null, '', here.pathname + (q.size ? '?' + q : '') + here.hash) }
+    const mite = top && !alone && (MITE || L.get('hikkoshi_mite'));      // ホーム画面のアイコンからは、記録の置き場所が別なので見に行かない
     if (!S.get('hikkoshi_chk')) {
       try {
         const r = await fetch('/_mv', { cache: 'no-store' });
-        if (r.status === 401) { if ((want || alone) && !L.get('hikkoshi_ask')) who(back); return }      // 先生の暗証で入っていて、だれの記録か分からない
+        if (r.status === 401) { if (mite) return ichiran(); if ((want || alone) && !L.get('hikkoshi_ask')) who(back); return }      // 先生の暗証で入っていて、だれの記録か分からない
         const j = r.ok ? await r.json() : null; if (!j) return; if (j.klass) return;
         const done = imported(); if ((j.ups || []).some(u => !done.includes(u))) return here.replace('/_mi?next=' + encodeURIComponent(back)); S.set('hikkoshi_chk', '1');
       } catch (e) { return }
     }
+    if (mite) return ichiran();
     const all = fresh(), got = own(all, here.pathname.split('/')[1]);      // そのアプリを初めて開いたときに、1回だけ知らせる
     if (got.length) L.set('hikkoshi_new', JSON.stringify(all.filter(k => !got.includes(k))));
     if (got.length || (want && !alone)) home(names(got));
   }
-  function who(back) {
-    const $ = show(box('記録を受け取る', `<p>引っ越しのときに入れた<br>生徒コードを入れてください。</p><label for="c">生徒コード</label><input id="c" name="code" inputmode="numeric" pattern="[0-9０-９]{5}" maxlength="5" autocomplete="off" required><input type="hidden" name="next" value="${esc(back)}"><button>受け取る</button><button type="button" class="s" id="x">受け取らない</button>`, 'form', 'method="post" action="/_in"'));
-    $('x').onclick = () => { L.set('hikkoshi_ask', '1'); hide() };
+  /* ---------- 新しい住所：一覧の「以前のバージョンのデータ」 ---------- */
+  async function tour(tok, hs) {      // hs の住所を順に回る。開けない住所へ行って画面が止まらないように、先に確かめる
+    const up = (await Promise.all(hs.map(i => fetch(AT[i], { method: 'HEAD', mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(5000) }).then(() => i, () => null)))).filter(i => i != null);
+    if (!up.length || (tok !== 'mi' && up.length < hs.length)) return false;
+    const a = document.createElement('a'); a.href = AT[up[0]] + '#' + new URLSearchParams({ okuru: tok, h: up.join(''), r: '' }); a.referrerPolicy = 'origin'; document.body.append(a); a.click(); a.remove(); return true;
+  }
+  async function ichiran() {
+    const h = new URLSearchParams(here.hash.slice(1)), back = ['aru', 'utsusi', 'utsusu'].find(k => h.has(k)), today = new Date().toDateString();
+    if (back) history.replaceState(null, '', here.pathname + here.search);
+    if (back === 'aru' && L.get('hikkoshi_mita')) L.set('hikkoshi_aru', h.get('aru').replace(/\D/g, ''));
+    if (back === 'utsusi') {
+      const got = names(fresh().filter(label)); L.set('hikkoshi_aru', ''); L.set('hikkoshi_new', '[]');
+      if (got.length) { const $ = show(box('移行できました', `${list(got)}<button id="x">とじる</button>`)); $('x').onclick = hide }
+      return;
+    }
+    const aru = L.get('hikkoshi_aru');
+    if (aru == null) { if (L.get('hikkoshi_mita') !== today && L.set('hikkoshi_mita', today)) tour('mi', Object.keys(AT)); return }      // 見に行けなかったときは、つぎの日にもう一度
+    if (!aru) return;
+    const text = '以前のバージョンのデータが残っています、移行してください', d = document.createElement('div'), sh = d.attachShadow({ mode: 'open' }); d.id = 'ikou'; document.body.prepend(d);
+    sh.innerHTML = `<style>button{display:block;box-sizing:border-box;width:100%;max-width:1040px;margin:0 auto 12px;border:0;border-radius:14px;padding:14px 16px;background:${C};color:#fff;font:700 16px/1.5 "Hiragino Maru Gothic ProN","BIZ UDPGothic","Noto Sans JP",sans-serif;text-align:left;cursor:pointer}button:disabled{opacity:.7}button:focus-visible{outline:3px solid #f28c28;outline-offset:2px}</style><button aria-live="polite">${text}</button>`;
+    const b = sh.querySelector('button'), set = (t, off) => { b.textContent = t; b.disabled = !!off };
+    b.onclick = async () => {
+      set('移行しています…', 1);
+      try { const r = await fetch('/_mk', { cache: 'no-store' }); if (r.status === 401) { set(text); return who(LIST + '#utsusu=1', 1) } if (!await tour((await r.json()).k, [...aru])) throw 0 } catch (e) { set('通信できませんでした。もう一度押してください') }
+    };
+    addEventListener('pageshow', e => { if (e.persisted) set(text) }); if (back === 'utsusu') b.click();
+  }
+  function who(back, all) {
+    const $ = show(box(all ? 'データの移行' : '記録を受け取る', `${all ? '' : '<p>引っ越しのときに入れた<br>生徒コードを入れてください。</p>'}<label for="c">生徒コード</label><input id="c" name="code" inputmode="numeric" pattern="[0-9０-９]{5}" maxlength="5" autocomplete="off" required><input type="hidden" name="next" value="${esc(back)}"><button>${all ? '移行する' : '受け取る'}</button><button type="button" class="s" id="x">${all ? 'あとで' : '受け取らない'}</button>`, 'form', 'method="post" action="/_in"'));
+    $('x').onclick = () => { if (!all) L.set('hikkoshi_ask', '1'); hide() };
   }
   function home(got) {
     const share = '<svg viewBox="0 0 24 24" fill="none" stroke="#1f78d1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="共有"><path d="M12 15V3M8 6.5 12 2.5l4 4M7 10H5v11h14V10h-2"/></svg>', want = q.get('hikkoshi') === '1' && !alone;
@@ -151,6 +208,6 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
   }
 
   if (window.__HIKKOSHI_TEST) { window.__merge = merge }
-  const run = () => { const m = document.querySelector('meta[name=hikkoshi-next]'); if (m) return receive(m.content); if (here.origin === NEW) return newSite(); const h = here.host; if (h in HOSTS) { const g = document.createElement('script'); g.src = 'https://myouga3bon.github.io/site-list/g.js'; document.head.append(g) } if (h in HOSTS || window.__HIKKOSHI_OLD) oldSite(HOSTS[h] || '') };      // g.js＝前の住所の印「G」
+  const run = () => { const m = document.querySelector('meta[name=hikkoshi-next]'); if (m) return receive(m.content); if (here.origin === NEW) return newSite(); const h = here.host, c = new URLSearchParams(here.hash.slice(1)); if (h in HOSTS && c.has('okuru')) return courier(c); if (h in HOSTS) { const g = document.createElement('script'); g.src = 'https://myouga3bon.github.io/site-list/g.js'; document.head.append(g) } if (h in HOSTS || window.__HIKKOSHI_OLD) oldSite(HOSTS[h] || '') };      // g.js＝前の住所の印「G」
   document.readyState === 'loading' ? addEventListener('DOMContentLoaded', run) : run();
 })();
