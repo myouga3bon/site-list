@@ -302,7 +302,9 @@ var list=document.getElementById("list"),q=document.getElementById("q"),cnt=docu
 function qr(url){
   try{var c=qrcode(0,"M");c.addData(url);c.make();return c.createSvgTag({cellSize:4,margin:0,scalable:true});}catch(e){return "";}
 }
-function full(u){return u.indexOf("https:")===0?u:B+u}
+// 各ストリームは、マスプリストリームのトップページ（社会／理科）を開く
+var GO={"rika-nagare/":"masupuri-stream/#rika","chiri-nagare/":"masupuri-stream/#shakai","rekishi-nagare/":"masupuri-stream/#shakai","koumin-nagare/":"masupuri-stream/#shakai"};
+function full(u){u=GO[u]||u;return u.indexOf("https:")===0?u:B+u}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var hid=["herewego1-haru/","slash-reading-gakkuma/","meishi-quiz/","slash-reading-kuro/","iuhw-sugaku/","yokohama-yaku-sugaku/","nagano-kakomon/","kuchikomi-maker/","gyosha-kakomon/sugaku/","shunei-kakomon-honpen/","shunei-kakomon-kaisetsu/","shunei-kakomon-honpen/taisaku.html","chiba-kakomon/","rekishi-masupuri1/","rekishi-masupuri-smart/","uonzu/","suujibunruigame/","radian-drill/radian-drill.html","kanji-yomi-sheet/kanji-yomi-sheet.html","herewego2-bunpou-print/","herewego1-bunpou-print/","sanninsho-tansu/","mosi-listening2/second/","kuchikomi-guide/","mendan-sheet/index.html.html","rekishimasupuri04/","inasato-goi-tore/","kanji-teisei/kanji-teisei.html","kobun-drill/","slash-reading/","target1900-quiz/","josai-yaku-sugaku/","josai-yaku-sugaku/eigo.html","gyosha-kakomon/rika/","gyosha-kakomon/shakai/","bunka-kakomon-honpen/taisaku.html","irohani-kotan/","leap-quiz/"],showAll=false;
 var rb=document.getElementById("restore");
