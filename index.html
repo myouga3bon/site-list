@@ -181,6 +181,123 @@ var DATA=[
   {t:"口コミ案内ページ かんたん作成",d:"Google口コミのお願いと方法のページを、教室ごとに作るアプリ。",u:"kuchikomi-maker/",tags:["ツール"]}
  ]}
 ];
+/* 長押しの説明 ここから */
+// 教材名の長押しで出る説明。住所: [ひとことで, くわしく]
+var SETSU={
+ "rika-nagare/":["「なんでそうなるの？」がわかると、理科は忘れにくい。", "丸暗記はもう卒業。物語のようにつながる説明で、バラバラだった用語が1本の線になります。声で聞けるから、読むのが苦手でもだいじょうぶ。"],
+ "rekishi-kuran-test/rekishi-kuran.html":["自分の「弱い時代」が、ひと目でわかる。", "どこを復習すればいいか、もう迷わない。まちがえた問題だけを集めてくり返せるから、テスト前の短い時間でも、苦手をねらいうちできます。"],
+ "uonzu/":["雨温図は、見るところさえ知ればこわくない。", "「冬に0℃を下回ったら？」のような見分けるコツが、グラフの上にパッと出ます。クイズを進めるうちに、6つの気候を見分ける目が育ちます。"],
+ "suujibunruigame/":["「0は自然数？」で、もう引っかからない。", "テストでねらわれる数の分類を、ゲームで特訓。まちがえてもすぐ類題でリベンジできます。ノーミスでクリアすると、最後に大きな花が咲きます。"],
+ "inasato-goi-tore/":["言葉を知ると、文章が急に読みやすくなる。", "国語の読解でつまずく原因は、知らない言葉かもしれません。4択でサクサク、使える言葉をふやそう。検定で、今の自分が何級かもためせます。"],
+ "kanji-teisei/kanji-teisei.html":["まちがいを見ぬく目が、自分の答案も守ってくれる。", "「努める」と「務める」、どっちだっけ？ そんなうっかりミスに強くなります。1回たった10問。やった分だけ、のびがグラフで見えます。"],
+ "slash-reading/":["英語を、前からスラスラ読めるようになろう。", "かたまりで読むコツが、指を動かすだけで身につきます。1分に何語読めるかも測れるので、速くなった自分が数字で見えます。葉っぱも育つよ。"],
+ "sanninsho-tansu/":["「s、つけ忘れた！」を、もうくり返さない。", "中1英語でつまずきやすい3人称単数を、絵を動かすゲームで攻略。ルールを読むより先に、体でおぼえられます。目指せ、10秒以内の Perfect!"],
+ "leap-quiz/":["スキマ時間が、そのまま大学受験の単語力になる。", "まちがえた単語はアプリが覚えておいてくれるから、苦手だけを集中攻撃。3秒で答えられたら本物。2300語のゲージを、全部うめてみよう。"],
+ "chiba-drill3/":["むずかしい問題はあと。まず「取れる点」を取りきろう。", "平均点の人が取れている問題を集めました。やさしい順に1段ずつ進むから、苦手な教科でも始めやすい。まちがいは解きなおしボックスで、できるまで。"],
+ "masupuri-stream/":["理科も社会も、流れでつなげて一気に整理しよう。", "マスプリの番号から、見たい単元へすぐ飛べます。流れクイズを終えると✔がつくから、どこまで進んだかがひと目でわかって、つい全部うめたくなる。"],
+ "chiri-nagare/":["地図とセットなら、地理はぐっと覚えやすい。", "「なぜそこで、それが作られるの？」が話の流れでわかります。答えを押すと図のその場所が光るから、言葉と場所がいっしょに頭に残ります。"],
+ "rekishi-nagare/":["歴史は、暗記より「つづきが気になる話」。", "できごとが起きたわけを順番に追うから、年号や人物がバラバラになりません。読み上げを聞きながら、時代をまるごと旅しよう。"],
+ "koumin-nagare/":["ニュースの言葉が、「知ってる！」に変わる。", "選挙も税金も国会も、自分のくらしとつながる話で読めます。むずかしい言葉は、押せば意味が出るから、つまずかずに進めます。"],
+ "chiri-masupuri/chiri-masupuri.html":["地理の「あと少し」を、残さずつぶせる。", "苦手な単元ほど赤く大きくなるから、次にやる所がすぐ決まります。地図や写真つきの問題で、見て答える力もきたえられます。"],
+ "koumin-masupuri/koumin-masupuri.html":["似た言葉がごちゃごちゃになる公民に、決着を。", "まちがえた言葉だけを集めて、覚えるまでくり返せます。苦手な単元は赤く大きく見えるから、テスト前の作戦も立てやすい。"],
+ "rekishimasupuri04/":["紙に書くと、本当に覚えたかがわかる。", "好きな時代とレベルで、自分だけのテストがすぐできます。A4に印刷して、本番のように書いてみよう。何回でも新しい問題で挑戦できます。"],
+ "rekishi-masupuri1/":["歴史の力だめしを、紙で手軽に。", "時代とレベルと問題数を選ぶだけで、解答つきのテストが完成。シンプルな初期版なので、迷わずすぐ始められます。"],
+ "rekishi-masupuri-smart/":["電車でもふとんでも、歴史の1セット。", "大事なレベル1・2にしぼった、軽くて見やすいスマホ版。問題を見て、頭の中で答えて、答え合わせ。印刷なしで、すぐ力だめしができます。"],
+ "uonzu2/":["ファーストができたら、次はここ。本物の力をつけよう。", "ステージが進むと、むずかしい雨温図が登場。一発で見破るポイントを使いこなせば、入試のグラフも落ち着いて読めます。目指せグランドスラム！"],
+ "gyosha-kakomon/shakai/":["業者テストの社会を、似た問題で先に体験。", "よく出る形に慣れておけば、本番で「これ、やった！」が増えます。解いたらすぐ解説。地理・歴史・公民から、苦手な所だけ選べます。"],
+ "gyosha-kakomon/rika/":["業者テストの理科は、「見たことある」をふやした人が強い。", "遺伝もイオンも電流も、似た問題で練習できます。答えだけでなく、どこを見て考えるかまでわかるから、次は自分の力で解けます。"],
+ "gyosha-kakomon/sugaku/":["数学は、出る形を知れば、手が動くようになる。", "関数・図形・証明まで、業者テストの類題を大問ごとに練習。「どう始めればいいの？」が、解説でスッキリします。"],
+ "yoshu-passport/chiri-chu1.html":["ワークの前の数分で、「わからない」が減る。", "そのページに必要なことだけを、先につかめます。読み上げつきなので、聞くだけでも予習スタート。ワークを開くのが、ちょっと楽しみになります。"],
+ "yoshu-passport/rika-chu1.html":["理科のワークで、もう手が止まらない。", "ワークと同じページを開くだけ。大事なことが図と声で先にわかるから、問題がスムーズに解けます。密度や濃度の計算も、練習してから本番へ。"],
+ "yoshu-passport/":["むずかしくなる中2理科を、先まわりで味方にしよう。", "化学反応式も、電流の計算も、ワークの前に図と声で準備できます。わかってから解くから、ワークが「作業」ではなく「得点力」に変わります。"],
+ "yoshu-passport/sugaku-chu3.html":["解き方を見てから解けば、中3数学はこわくない。", "因数分解も平方根も、ワークのページごとに考え方を先につかめます。読み上げつきだから、となりで教えてもらっているように進められます。"],
+ "radian-drill/radian-drill.html":["πが出ても、もうあわてない。", "円をぬって、さわって覚えるから、角度とラジアンが目に浮かぶようになります。sin・cos・tan も同じ円の上でつながって、数学Ⅱがラクになる。"],
+ "kanji-yomi-sheet/kanji-yomi-sheet.html":["読める漢字がふえると、国語の文章が止まらず読める。", "習った単元を選ぶだけで、読みのプリントとテストができます。順番をまぜたテストもあるから、「場所で覚えた」をふせげます。"],
+ "kanji-hindo-alpha/":["同じ時間で覚えるなら、入試に出る漢字から。", "高校入試によく出る順だから、上からやるだけでムダがありません。20問ずつなので、毎日のちょっとした時間でOK。仕上がりゲージもたまります。"],
+ "kobun-drill/":["古文は、単語がわかると急に「話」になる。", "六択だから、うろ覚えでもどんどん進めます。まちがえた語は自動で集まり、覚えたら卒業。ゲージがうまるたび、古文が読みやすくなります。"],
+ "irohani-kotan/":["1日20語。古文の「なんとなく」を卒業しよう。", "『古文単語330』と同じ番号で進められるから、学校の小テスト対策にもぴったり。苦手な語だけを集めたトレーニングで、最後のひと押しまで。"],
+ "fuyu-eigo-vol1/":["英語って、こういうしくみだったんだ！", "声とイラストで先にわかるから、プリントがスラスラ進みます。まちがえても、ならべかえて何度でもやりなおし。中学英語のスタートに差がつきます。"],
+ "herewego1-haru/":["英語は、最初の一歩がわかれば好きになれる。", "読めない英語は、押せば発音が聞けます。まちがえた問題に✓をつけて、最後にもう一度。自分のペースで、中1英語の土台ができあがります。"],
+ "herewego1/":["授業でモヤッとした文法が、家でスッキリ。", "まずルールを読んで、問題を解いて、その場で答え合わせ。発音もカタカナも確かめられるから、ひとりでも止まらずに進められます。"],
+ "herewego1-bunpou-print/":["やさしい問題から始めて、「書ける」まで行こう。", "やさしい・ふつう・ミックスから選べるから、自分に合うところで練習できます。手で書いた英文は忘れにくい。テスト前の仕上げにもどうぞ。"],
+ "herewego2-bunpou-print/":["中2の文法は、書いて整理した人が強い。", "不定詞も比較も受け身も、Unit ごとに必要な所だけプリントに。やさしい問題から長文まで進めば、習った文法が使える力に変わります。"],
+ "doushi-henka/":["「この動詞、どの形？」で、もう迷わない。", "ing？ to？ 過去分詞？ テストで差がつく所だけを、まとめて特訓できます。合図になる言葉が見えるようになると、答えがパッと決まります。"],
+ "mosi-listening2/":["リスニングは、耳を慣らした分だけ聞こえてくる。", "聞きのがした問題だけ、すぐもう一度。ゆっくりで確かめて、最後は速めで挑戦しよう。速い音に慣れると、本番の英語が落ち着いて聞けます。"],
+ "mosi-listening2/second/":["ファーストの次は、新しい音声で耳だめし。", "初めて聞く問題で、本当に聞き取れるかをチェック。わからない所は、ゆっくり再生と日本語訳で解決。模試の前の耳の準備運動にぴったりです。"],
+ "target1900-quiz/":["1900語も、20語ずつなら続けられる。", "六択でテンポよく進むから、机に向かわなくてもOK。苦手な単語は自動で集まります。日本語から英語を答える逆モードで、さらに強い記憶に。"],
+ "meishi-quiz/":["中学英語の「知らない単語」を、先に減らそう。", "よく使う600語と会話表現を、六択でサクサク。クリアがふえるほどゲージがのびて、検定では今のレベルがわかります。英語の授業がラクになるよ。"],
+ "eiken3-quiz/":["英検3級、まずは単語で自信をつけよう。", "20語ずつのセットだから、毎日ひとつずつ進めます。1クリ、2クリ、3クリアと重ねるほど、記憶がしっかり定着。パス単検定で力だめしも。"],
+ "slash-reading-kuro/":["黒い画面で集中。英語を読む速さをきたえよう。", "かたまりごとに、前から読む力がつきます。毎日の記録とスタンプが残るから、がんばりが見える。続けるほど、ごほうびずかんも集まります。"],
+ "slash-reading-gakkuma/":["ガックマといっしょなら、英語の毎日が続く。", "読むたびにガックマがレベルアップ。10分から選べるから、つかれた日でもだいじょうぶ。気づけば、英文を前からスラスラ読めるようになっているかも。"],
+ "bunka-kakomon-honpen/":["本番と同じ問題で、合格までの距離がわかる。", "文化学園長野の過去問を、画面ですぐ開けます。解いたら、その場で設問ごとの解説へ。「できなかった」を、その日のうちに「わかった」に変えよう。"],
+ "bunka-kakomon-kaisetsu/":["過去問は、解いたあとで差がつく。", "なぜその答えになるのか、ほかの選択肢がなぜちがうのかまでわかります。印刷した過去問を解いたら、ここで答え合わせと復習をしよう。"],
+ "bunka-kakomon-honpen/taisaku.html":["苦手な問題だけを、年度をこえてまとめて攻略。", "合格のめやすのために取りたい問題に、印がついています。全部できなくてだいじょうぶ。まず取る問題から、かしこく点を積み上げよう。"],
+ "shunei-kakomon-honpen/":["俊英の入試を、先に体験しておこう。", "どんな問題が出るかを知っているだけで、当日の安心がちがいます。画面で問題を見て、そのまま解説へ。わからないまま終わらせません。"],
+ "shunei-kakomon-kaisetsu/":["「なんでこの答え？」に、ひとつずつ答えます。", "設問ごとのヒントと解説で、ひとりでも復習が進みます。似た問題にも挑戦できて、もう一度やりたい問題は保存もできます。"],
+ "shunei-kakomon-honpen/taisaku.html":["あと少し点がほしい所を、ねらって練習。", "同じ種類の問題をまとめて解くから、解き方のコツが見えてきます。先に取るべき問題に印つき。残り時間が少ない人ほど、使ってほしいページです。"],
+ "chiba-kakomon/":["千葉の入試は、千葉の過去問で強くなる。", "見たい年度と教科を、すぐに開けます。設問ごとの解説で復習もその場で完了。印刷用のセットもあるから、本番のように時間をはかって挑戦できます。"],
+ "nagano-kakomon/":["長野の公立入試、まず本物を知ることから。", "教科とやりたいことを選ぶだけで、すぐに始められます。問題を解いて、解説で「なるほど」をふやそう。1年分終えるごとに、本番が近く感じられます。"],
+ "chiba-drill2/":["数学・理科・社会を、取れる問題から固めよう。", "平均点の人が取れている問題を、やさしい順に練習できます。まちがえた問題は解きなおしボックスへ。3教科にしぼって進めたい人にぴったりです。"],
+ "inasato-kyotsu/":["6割か8割か。目標が決まると、やることが見える。", "目標に合わせて、どの問題を取りにいくかの作戦と解説が見られます。全部を完ぺきにしなくていい。自分に必要な1問から始めよう。"],
+ "josai-yaku-sugaku/":["城西の薬学部で「出る所」から、先に固めよう。", "過去8回の分析で、よく出る分野がわかります。微分・積分と確率は、毎回出ている得点源。解説をボタンでひらきながら、解き方を自分のものに。"],
+ "josai-yaku-sugaku/eigo.html":["城西の英語は、文法が得点のカギ。", "いちばん問題数が多いのは文法・語法。分野別にまとめて練習できるから、短い時間でも効率よく進みます。間違えた問題は、保存してもう一度。"],
+ "iuhw-sugaku/":["特待奨学生をねらう数学を、1問ずつていねいに。", "使う公式から順番にひらけるから、どこで止まったかがわかります。解けたら類題チャレンジ。「わかった」を「ひとりで解ける」に変えよう。"],
+ "yokohama-yaku-sugaku/":["横浜薬科の数学を、考え方のヒントからスタート。", "どの問題にも、最初の一手になる考え方つき。白紙のまま悩む時間が減ります。分野別にも選べるから、苦手な単元だけの集中練習もできます。"],
+ "shiritsu-nyushi/":["受験の予定が、これ1ページで見わたせます。", "私立6校の入試日程、学校見学会、模試をまとめました。「申込を忘れていた」をふせいで、親子で早めに準備できます。昨年度の入試結果ものっています。"],
+ "kuchikomi-guide/":["はじめての方でも、順番に進めれば投稿できます。", "画面の案内にそって、ひとつずつ進めるだけ。人に見える情報と見えない情報も書いてあるので、安心してお使いいただけます。"],
+ "mendan-sheet/index.html.html":["書いてみると、自分の進路が少しずつ見えてくる。", "好きなこと、大学に求めること、不安なこと。先に整理しておくと、面談で本当に聞きたいことが話せます。空欄があってもだいじょうぶ。"],
+ "kuchikomi-maker/":["口コミのお願いページが、教室ごとにすぐ作れます。", "むずかしい知識はいりません。教室の情報を入れるだけで、保護者にそのまま案内できるページが完成。説明の手間がぐっと減ります。"],
+ "scan/":["プリントを写すだけで、きれいなPDFに。", "ななめに撮っても、まっすぐに。影も消えて、文字が見やすくなります。ノートや答案をまとめて残したいとき、送りたいときに便利です。"]
+};
+function sk(u){return u.replace("https://inasato-apps.pages.dev/","")}
+function sa(u,t){return SETSU[sk(u)]?' data-s="'+esc(u)+'" data-t="'+esc(t)+'"':""}
+// 押しているあいだだけ説明を出し、はなすと消す（スマホは指、パソコンはマウスの左ボタン）
+(function(){
+  var css=document.createElement("style");
+  css.textContent='a[data-s]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}'+
+  '#setsu{position:fixed;z-index:99;pointer-events:none;box-sizing:border-box;width:min(360px,calc(100vw - 24px));border:2px solid var(--accent);border-radius:16px;padding:14px 16px;background:var(--surface);color:var(--ink);box-shadow:0 10px 34px rgba(0,0,0,.35)}'+
+  '#setsu[hidden]{display:none}'+
+  '#setsu .h{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.35}'+
+  '#setsu .h img,#setsu .h .ph{width:38px;height:38px;border-radius:9px;flex:none}'+
+  '#setsu .a{text-wrap:balance;margin:10px 0 4px;font-weight:700;font-size:15.5px;line-height:1.5}'+
+  '#setsu .b{margin:0;font-size:14px;line-height:1.7}';
+  document.head.appendChild(css);
+  var bx=document.createElement("div");bx.id="setsu";bx.hidden=true;bx.setAttribute("role","status");document.body.appendChild(bx);
+  var tm=0,x=0,y=0,el=null,done=false,touch=false;
+  function show(){
+    clearTimeout(tm);if(!el||!bx.hidden)return;
+    var s=SETSU[sk(el.getAttribute("data-s"))],im=el.querySelector("img"),r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+    done=true;
+    bx.innerHTML='<div class="h">'+(im?'<img alt="" src="'+im.src+'">':'<span class="ph"></span>')+'<span>'+esc(el.getAttribute("data-t"))+'</span></div><p class="a">'+esc(s[0])+'</p><p class="b">'+esc(s[1])+'</p>';
+    bx.hidden=false;
+    // 指でかくれないように、教材名の上に出す。上に入らないときは下
+    var w=bx.offsetWidth,h=bx.offsetHeight,t=r.top-h-14;
+    if(t<8)t=r.bottom+14;
+    bx.style.top=Math.max(8,Math.min(t,H-h-8))+"px";
+    bx.style.left=Math.max(12,Math.min(x-w/2,W-w-12))+"px";
+  }
+  function hide(){clearTimeout(tm);el=null;bx.hidden=true}
+  document.addEventListener("pointerdown",function(e){
+    if(!e.isPrimary)return;
+    hide();done=false;touch=e.pointerType!=="mouse";
+    var a=e.target.closest&&e.target.closest("a[data-s]");
+    if(!a||e.button)return;
+    el=a;x=e.clientX;y=e.clientY;tm=setTimeout(show,450);
+  });
+  // 説明が出る前に指が動いたら、画面を動かしたいとみなす
+  document.addEventListener("pointermove",function(e){if(el&&bx.hidden&&Math.hypot(e.clientX-x,e.clientY-y)>10)hide()});
+  // 説明が出ているあいだは、指がずれても画面を動かさない
+  document.addEventListener("touchmove",function(e){if(!bx.hidden&&e.cancelable)e.preventDefault()},{passive:false});
+  ["pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,function(e){if(e.isPrimary)hide()})});
+  window.addEventListener("blur",hide);
+  document.addEventListener("visibilitychange",hide);
+  // 長押しのあと指をはなしたときに、教材が開かないようにする
+  document.addEventListener("click",function(e){if(done){done=false;e.preventDefault();e.stopPropagation()}},true);
+  // スマホの長押しで出るブラウザのメニューを止める（パソコンの右クリックはそのまま）
+  document.addEventListener("contextmenu",function(e){if(touch&&(el||done)){e.preventDefault();show()}});
+  document.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.closest("a[data-s]"))e.preventDefault()});
+})();
+/* 長押しの説明 ここまで */
 var list=document.getElementById("list"),q=document.getElementById("q"),cnt=document.getElementById("count"),emp=document.getElementById("empty");
 function qr(url){
   try{var c=qrcode(0,"M");c.addData(url);c.make();return c.createSvgTag({cellSize:4,margin:0,scalable:true});}catch(e){return "";}
@@ -198,7 +315,7 @@ function render(){
     n+=its.length;
     html+='<section><h2>'+esc(s.g)+'<small>'+its.length+'件</small></h2><div class="grid">';
     its.forEach(function(i){
-      html+='<div class="item'+(i.n?" new":"")+'">'+'<a class="card" href="'+full(i.u)+'" target="_blank" rel="noopener" title="'+esc(i.d)+'">'+(ICONS[i.u]?'<img class="ic" alt="" src="'+ICONS[i.u]+'">':'<span class="ph"></span>')+'<span class="body"><span class="t">'+(i.n?'<b class="nw">NEW！！</b>':"")+esc(i.t)+'</span><span class="d">'+esc(i.d)+'</span></span></a><button type="button" class="qb" data-u="'+esc(i.u)+'" aria-expanded="false">QR</button></div>';
+      html+='<div class="item'+(i.n?" new":"")+'">'+'<a class="card"'+sa(i.u,i.t)+' href="'+full(i.u)+'" target="_blank" rel="noopener">'+(ICONS[i.u]?'<img class="ic" alt="" src="'+ICONS[i.u]+'">':'<span class="ph"></span>')+'<span class="body"><span class="t">'+(i.n?'<b class="nw">NEW！！</b>':"")+esc(i.t)+'</span><span class="d">'+esc(i.d)+'</span></span></a><button type="button" class="qb" data-u="'+esc(i.u)+'" aria-expanded="false">QR</button></div>';
     });
     html+='</div></section>';
   });
