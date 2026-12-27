@@ -85,12 +85,13 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
       if (left.length) return here.replace(AT[left[0]] + '#' + new URLSearchParams({ okuru: tok, h: left.join(''), r }));
       here.replace(look ? `${NEW}${LIST}#aru=${r}` : `${NEW}/_mi?next=${encodeURIComponent(LIST + '#utsusi=ok')}`);
     };
-    const r = (m.get('r') || '').replace(/\D/g, ''), has = mine().some(k => label(k) && !empty(L.get(k)));
+    const r = (m.get('r') || '').replace(/\D/g, ''), has = !L.get('hikkoshi_okuri') && mine().some(k => label(k) && !empty(L.get(k)));
     show(box(look ? '前の記録を確かめています' : '移行しています', '<p>そのまま待ってね</p>'), true);
     if (look) return next(r + (has ? me : ''));
+    // hikkoshi_okuri＝ここの記録はもう送った。新しい住所の印が消えても、もう一度うながさない
     const send = async () => {
       show(box('移行しています', '<p>そのまま待ってね</p>'), true);
-      try { await sendAll({ tok }); next('') } catch (e) { ask('移行できませんでした', e && e.say || '通信できませんでした', 'もう一度') }
+      try { await sendAll({ tok }); L.set('hikkoshi_okuri', '1'); next('') } catch (e) { ask('移行できませんでした', e && e.say || '通信できませんでした', 'もう一度') }
     };
     const ask = (t, p, b) => { const $ = show(box(t, `${p ? `<p class="e" role="alert">${esc(p)}</p>` : ''}<button id="r">${b}</button><button class="s" id="x">もどる</button>`), true); $('r').onclick = send; $('x').onclick = () => here.replace(NEW + LIST) };
     let from = ''; try { from = new URL(document.referrer).origin } catch (e) {}
@@ -153,7 +154,7 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
   /* ---------- 新しい住所：アプリの画面 ---------- */
   async function newSite() {
     const back = here.pathname + here.search + here.hash, want = q.get('hikkoshi') === '1', top = here.pathname === LIST || here.pathname === LIST + 'index.html';
-    if (top && q.has('utsusu')) { ['mite', 'aru', 'mita'].forEach(k => L.del('hikkoshi_' + k)); if (q.get('utsusu') === '1') L.set('hikkoshi_mite', '1'); q.delete('utsusu'); history.replaceState(null, '', here.pathname + (q.size ? '?' + q : '') + here.hash) }
+    if (top && q.has('utsusu')) { if (q.get('utsusu') === '1') L.set('hikkoshi_mite', '1'); else ['mite', 'aru', 'mita', 'zumi'].forEach(k => L.del('hikkoshi_' + k)); q.delete('utsusu'); history.replaceState(null, '', here.pathname + (q.size ? '?' + q : '') + here.hash) }
     const mite = top && !alone && (MITE || L.get('hikkoshi_mite'));      // ホーム画面のアイコンからは、記録の置き場所が別なので見に行かない
     if (!S.get('hikkoshi_chk')) {
       try {
@@ -179,10 +180,11 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
     if (back) history.replaceState(null, '', here.pathname + here.search);
     if (back === 'aru' && L.get('hikkoshi_mita')) L.set('hikkoshi_aru', h.get('aru').replace(/\D/g, ''));
     if (back === 'utsusi') {
-      const got = names(fresh().filter(label)); L.set('hikkoshi_aru', ''); L.set('hikkoshi_new', '[]');
+      const got = names(fresh().filter(label)); L.set('hikkoshi_zumi', '1'); L.set('hikkoshi_aru', ''); L.set('hikkoshi_new', '[]');
       if (got.length) { const $ = show(box('移行できました', `${list(got)}<button id="x">とじる</button>`)); $('x').onclick = hide }
       return;
     }
+    if (L.get('hikkoshi_zumi')) return;      // 一度移行できたら、もう出さない（みやの指示 2026-12-27）
     const aru = L.get('hikkoshi_aru');
     if (aru == null) { if (L.get('hikkoshi_mita') !== today && L.set('hikkoshi_mita', today)) tour('mi', Object.keys(AT)); return }      // 見に行けなかったときは、つぎの日にもう一度
     if (!aru) return;
@@ -193,7 +195,7 @@ ol,ul{text-align:left;padding:0;list-style:none;display:grid;gap:8px}li{backgrou
       set('移行しています…', 1);
       try { const r = await fetch('/_mk', { cache: 'no-store' }); if (r.status === 401) { set(text); return who(LIST + '#utsusu=1', 1) } if (!await tour((await r.json()).k, [...aru])) throw 0 } catch (e) { set('通信できませんでした。もう一度押してください') }
     };
-    addEventListener('pageshow', e => { if (e.persisted) set(text) }); if (back === 'utsusu') b.click();
+    addEventListener('pageshow', e => { if (e.persisted) L.get('hikkoshi_zumi') ? d.remove() : set(text) }); if (back === 'utsusu') b.click();
   }
   function who(back, all) {
     const $ = show(box(all ? 'データの移行' : '記録を受け取る', `${all ? '' : '<p>引っ越しのときに入れた<br>生徒コードを入れてください。</p>'}<label for="c">生徒コード</label><input id="c" name="code" inputmode="numeric" pattern="[0-9０-９]{5}" maxlength="5" autocomplete="off" required><input type="hidden" name="next" value="${esc(back)}"><button>${all ? '移行する' : '受け取る'}</button><button type="button" class="s" id="x">${all ? 'あとで' : '受け取らない'}</button>`, 'form', 'method="post" action="/_in"'));
