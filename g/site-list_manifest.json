@@ -1,7 +1,7 @@
 {
- "name": "G教材アプリ一覧",
- "short_name": "G稲里アプリ",
- "description": "学習空間 稲里教室の教材アプリ一覧",
+ "name": "G教材ライブラリ",
+ "short_name": "G教材ライブラリ",
+ "description": "学習空間 稲里教室の教材ライブラリ",
  "start_url": "https://myouga3bon.github.io/site-list/",
  "scope": "https://myouga3bon.github.io/site-list/",
  "display": "standalone",

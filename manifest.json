@@ -1,7 +1,7 @@
 {
-  "name": "教材アプリ一覧",
-  "short_name": "稲里アプリ",
-  "description": "学習空間 稲里教室の教材アプリ一覧",
+  "name": "教材ライブラリ",
+  "short_name": "教材ライブラリ",
+  "description": "学習空間 稲里教室の教材ライブラリ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
