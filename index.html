@@ -124,14 +124,14 @@ var DATA=[
   {t:"歴史マスターテスト（シンプルスマホ版）",d:"レベル1・2の範囲から出題する、画面表示だけのスマホ版。",u:"rekishi-masupuri-smart/",tags:["スマホ"]},
   {t:"雨温図クイズ（ファースト）",d:"雨温図を見て日本の気候区分を選ぶクイズ。",u:"uonzu/",tags:["クイズ"]},
   {t:"雨温図クイズ（セカンド）",d:"ステージ制になった雨温図クイズの第2弾。",u:"uonzu2/",tags:["クイズ"]},
-  {t:"社会カコモン類題トレーニング",d:"地理・歴史・公民の類題トレーニング。記述は作成中です。",u:"gyosha-kakomon/shakai/",tags:["スマホアプリ"]}
+  {t:"社会カコモン類題トレーニング",d:"地理・歴史・公民の過去問トレーニング。記述は作成中です。",u:"gyosha-kakomon/shakai/",tags:["スマホアプリ"]}
  ]},
  {g:"理科",items:[
   {t:"理科カコモン類題トレーニング",d:"生物・地学・化学・物理の全43単元。解いたら「解説を見る」で答えとポイントを確認できます。",u:"gyosha-kakomon/rika/",tags:["スマホアプリ"]}
  ]},
  {g:"数学",items:[
   {t:"数字分類マスターゲーム",d:"お題に合う数をすべて選ぶ、中学1年の数の分類ゲーム。",u:"suujibunruigame/",tags:["ゲーム"]},
-  {t:"数学カコモン類題トレーニング",d:"業者テストの数学の類題トレーニング。",u:"gyosha-kakomon/sugaku/",tags:["スマホアプリ"]},
+  {t:"数学カコモン類題トレーニング",d:"業者テストの数学の過去問トレーニング。",u:"gyosha-kakomon/sugaku/",tags:["スマホアプリ"]},
   {t:"弧度法ドリル",d:"単位円ゲーム、度とラジアンの変換、sin・cos・tanの練習。",u:"radian-drill/radian-drill.html",tags:["ドリル"]}
  ]},
  {g:"国語",items:[
@@ -182,7 +182,7 @@ var DATA=[
  ]}
 ];
 /* 長押しの説明 ここから */
-// 教材名の長押しで出る説明。住所: [ひとことで, くわしく]
+// 教材名の長押しで出る説明。住所: [ひとことで, くわしく, いちばん上の注記（あるものだけ）]
 var SETSU={
  "rika-nagare/":["「なんでそうなるの？」がわかると、理科は忘れにくい。", "丸暗記はもう卒業。物語のようにつながる説明で、バラバラだった用語が1本の線になります。声で聞けるから、読むのが苦手でもだいじょうぶ。"],
  "rekishi-kuran-test/rekishi-kuran.html":["自分の「弱い時代」が、ひと目でわかる。", "どこを復習すればいいか、もう迷わない。まちがえた問題だけを集めてくり返せるから、テスト前の短い時間でも、苦手をねらいうちできます。"],
@@ -204,9 +204,9 @@ var SETSU={
  "rekishi-masupuri1/":["歴史の力だめしを、紙で手軽に。", "時代とレベルと問題数を選ぶだけで、解答つきのテストが完成。シンプルな初期版なので、迷わずすぐ始められます。"],
  "rekishi-masupuri-smart/":["電車でもふとんでも、歴史の1セット。", "大事なレベル1・2にしぼった、軽くて見やすいスマホ版。問題を見て、頭の中で答えて、答え合わせ。印刷なしで、すぐ力だめしができます。"],
  "uonzu2/":["ファーストができたら、次はここ。本物の力をつけよう。", "ステージが進むと、むずかしい雨温図が登場。一発で見破るポイントを使いこなせば、入試のグラフも落ち着いて読めます。目指せグランドスラム！"],
- "gyosha-kakomon/shakai/":["業者テストの社会を、似た問題で先に体験。", "よく出る形に慣れておけば、本番で「これ、やった！」が増えます。解いたらすぐ解説。地理・歴史・公民から、苦手な所だけ選べます。"],
- "gyosha-kakomon/rika/":["業者テストの理科は、「見たことある」をふやした人が強い。", "遺伝もイオンも電流も、似た問題で練習できます。答えだけでなく、どこを見て考えるかまでわかるから、次は自分の力で解けます。"],
- "gyosha-kakomon/sugaku/":["数学は、出る形を知れば、手が動くようになる。", "関数・図形・証明まで、業者テストの類題を大問ごとに練習。「どう始めればいいの？」が、解説でスッキリします。"],
+ "gyosha-kakomon/shakai/":["実際に出た過去問で、本番の社会を先に体験。", "本物の問題で練習しておけば、出題のしかたにあわてません。解いたらすぐ解説。地理・歴史・公民から、苦手な所だけ選べます。", "業者テストとは年明けの第５・６回総合テストのこと。"],
+ "gyosha-kakomon/rika/":["本物の過去問で、理科の「出るところ」がわかる。", "遺伝もイオンも電流も、実際に出た問題で力だめし。答えだけでなく、どこを見て考えるかまでわかるから、次は自分の力で解けます。", "業者テストとは年明けの第５・６回総合テストのこと。"],
+ "gyosha-kakomon/sugaku/":["実際の過去問を解けば、数学の本番で手が動く。", "計算から関数・図形・証明まで、本物の問題を大問ごとに練習。「どう始めればいいの？」が、解説でスッキリします。", "業者テストとは年明けの第５・６回総合テストのこと。"],
  "yoshu-passport/chiri-chu1.html":["ワークの前の数分で、「わからない」が減る。", "そのページに必要なことだけを、先につかめます。読み上げつきなので、聞くだけでも予習スタート。ワークを開くのが、ちょっと楽しみになります。"],
  "yoshu-passport/rika-chu1.html":["理科のワークで、もう手が止まらない。", "ワークと同じページを開くだけ。大事なことが図と声で先にわかるから、問題がスムーズに解けます。密度や濃度の計算も、練習してから本番へ。"],
  "yoshu-passport/":["むずかしくなる中2理科を、先まわりで味方にしよう。", "化学反応式も、電流の計算も、ワークの前に図と声で準備できます。わかってから解くから、ワークが「作業」ではなく「得点力」に変わります。"],
@@ -260,6 +260,7 @@ function sa(u,t){return SETSU[sk(u)]?' data-s="'+esc(u)+'" data-t="'+esc(t)+'"':
   '#setsu .h{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.35}'+
   '#setsu .h img,#setsu .h .ph{width:38px;height:38px;border-radius:9px;flex:none}'+
   '#setsu .a{text-wrap:balance;margin:10px 0 4px;font-weight:700;font-size:15.5px;line-height:1.5}'+
+  '#setsu .c{margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}'+
   '#setsu .b{margin:0;font-size:14px;line-height:1.7}';
   document.head.appendChild(css);
   var bx=document.createElement("div");bx.id="setsu";bx.hidden=true;bx.setAttribute("role","status");document.body.appendChild(bx);
@@ -268,7 +269,7 @@ function sa(u,t){return SETSU[sk(u)]?' data-s="'+esc(u)+'" data-t="'+esc(t)+'"':
     clearTimeout(tm);if(!el||!bx.hidden)return;
     var s=SETSU[sk(el.getAttribute("data-s"))],im=el.querySelector("img"),r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight;
     done=true;
-    bx.innerHTML='<div class="h">'+(im?'<img alt="" src="'+im.src+'">':'<span class="ph"></span>')+'<span>'+esc(el.getAttribute("data-t"))+'</span></div><p class="a">'+esc(s[0])+'</p><p class="b">'+esc(s[1])+'</p>';
+    bx.innerHTML='<div class="h">'+(im?'<img alt="" src="'+im.src+'">':'<span class="ph"></span>')+'<span>'+esc(el.getAttribute("data-t"))+'</span></div>'+(s[2]?'<p class="c">'+esc(s[2])+'</p>':'')+'<p class="a">'+esc(s[0])+'</p><p class="b">'+esc(s[1])+'</p>';
     bx.hidden=false;
     // 指でかくれないように、教材名の上に出す。上に入らないときは下
     var w=bx.offsetWidth,h=bx.offsetHeight,t=r.top-h-14;
